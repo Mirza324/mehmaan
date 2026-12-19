@@ -85,6 +85,15 @@ input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12
 .checks input{width:22px;height:22px;min-height:0;margin:0}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.thumbs img{width:72px;height:56px;object-fit:cover;border-radius:8px}
 .stars{display:flex;gap:4px}.stars button{border:0;background:none;font-size:28px;color:#ccc;padding:0 2px;min-height:44px}.stars button.on{color:var(--saf)}
+#botBtn{position:fixed;right:16px;bottom:16px;z-index:8;background:var(--saf);color:var(--ind);border:0;border-radius:999px;padding:12px 18px;font-weight:700;box-shadow:0 4px 14px #0004;min-height:50px}
+.chat{display:flex;flex-direction:column;gap:8px;margin:10px 0;max-height:52vh;overflow:auto}
+.bub{padding:10px 14px;border-radius:16px;max-width:88%;white-space:pre-line}
+.bub.me{align-self:flex-end;background:var(--ind);color:#fff}.bub.bot{align-self:flex-start;background:var(--card);border:1px solid var(--line)}
+.mini{display:block;width:100%;text-align:left;margin-top:6px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;color:var(--ink)}
+.sugs{display:flex;gap:6px;flex-wrap:wrap}.sugs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;min-height:40px;font-size:14px;color:var(--ink)}
+.cform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.cform input{margin:0}
+.pay{background:#fff8e1;border:1px solid #f2d27a;border-radius:14px;padding:12px;margin-top:10px}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}.kpi div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.kpi b{display:block;font-size:22px}
 footer{background:var(--ind);color:#c9cdee;padding:24px 0;font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -98,6 +107,7 @@ footer{background:var(--ind);color:#c9cdee;padding:24px 0;font-size:14px}
     <button id="langBtn" type="button">English</button>
     <button id="tripsBtn" type="button" hidden>Meri bookings</button>
     <button id="hostBtn" class="hl" type="button">Ghar list karein</button>
+    <button id="adminBtn" type="button" hidden>Admin</button>
     <button id="authBtn" type="button">Login</button>
    </div>
   </div>
@@ -127,6 +137,8 @@ footer{background:var(--ind);color:#c9cdee;padding:24px 0;font-size:14px}
 
 <footer><div class="wrap" id="foot">Mehmaan · Pakistan</div></footer>
 
+<button id="botBtn" type="button">💬 Madadgar</button>
+
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="panel" id="panel"></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -146,6 +158,8 @@ authT:'Login ya account banayein',email:'Email',pass:'Password (kam se kam 6 har
 myTrips:'Meri bookings',hostPanel:'Mezbaan panel',myList:'Mere ghar',requests:'Booking darkhwastein',addNew:'+ Naya ghar',noTrips:'Abhi koi booking nahin.',noReq:'Abhi koi darkhwast nahin.',noList:'Abhi koi ghar list nahin kiya.',
 st:{pending:'Intezar',confirmed:'Confirm',declined:'Inkaar',cancelled:'Cancel'},confirm:'Confirm karein',decline:'Inkaar',cancel:'Cancel karein',hide:'Chhupayein',show:'Dikhayein',del:'Delete',sure:'Pakka? Dobara dabayein',
 fTitle:'Ghar ka naam',fCity:'Shehar',fArea:'Ilaqa (jaise Bhurban)',fType:'Qism',fPrice:'Qeemat fi raat (Rupay)',fGuests:'Zyada se zyada mehmaan',fDesc:'Tafseel',fAm:'Sahuliyat',fHost:'Mezbaan ka naam',fPhone:'WhatsApp number',fPhotos:'Tasveerein (5 tak)',save:'Ghar shaya karein',saving:'Mehfooz ho raha hai…',saved:'Ghar list ho gaya!',
+pay:'Adaigi',payHow:'Booking pakki karne ke liye Rs {amt} is account par bhejein:',payNone:'Adaigi ki tafseel jald shamil hogi. Mezbaan aap se WhatsApp par rabta karega.',txid:'Transaction ID',txSend:'Transaction ID bhejein',txThanks:'Shukriya! Hum adaigi check kar ke booking confirm karenge.',ps:{unpaid:'Adaigi baqi',submitted:'Adaigi check ho rahi hai',verified:'Adaigi tasdeeq shuda',refunded:'Raqam wapas'},waitPay:'Pehle adaigi ki tasdeeq ka intezar',commission:'Commission 20%',payout:'Aap ko milenge',youGet:'Aap ko milenge (80%)',admin:'Admin panel',aPay:'Adaigi check',aOut:'Mezbaan ko adaigi',aSet:'Settings',aStats:'Hisaab',verify:'Tasdeeq',refund:'Wapas',markPaid:'Mezbaan ko de diya',noItems:'Kuch nahin.',earned:'Kul commission',bookingsN:'Pakki bookings',pMethod:'Tareeqa (JazzCash / Easypaisa / Bank)',pNumber:'Account number',pName:'Account wale ka naam',saveSet:'Mehfooz karein',savedSet:'Mehfooz ho gaya.',
+bot:'Madadgar',botHi:'Assalam o alaikum! Main Mehmaan ka madadgar hoon. Likhein kahan, kitni raatein, kitne log aur budget, jaise: "Murree 2 raat 4 log 10000 tak". Ya adaigi, cancel, ghar list karne ke baare mein poochein.',botPh:'Yahan likhein…',botNone:'Is talaash par koi ghar nahin mila. Shehar ya budget badal kar dekhein.',botFound:'Yeh ghar mile:',botSugs:['Murree 2 raat 4 log','Hunza kamra 8000 tak','Adaigi kaise karein?','Ghar kaise list karein?'],
 review:'Review likhein',revSend:'Review bhejein',revThanks:'Shukriya! Review shamil ho gaya.',sample:'Namoona',err:'Ghalati:',
 types:{cottage:'Cottage',home:'Poora ghar',room:'Kamra',flat:'Flat'},
 cities:{murree:'Murree',swat:'Swat',hunza:'Hunza',naran:'Naran',gilgit:'Gilgit',skardu:'Skardu',islamabad:'Islamabad',lahore:'Lahore',karachi:'Karachi',other:'Doosra'},
@@ -157,13 +171,15 @@ authT:'Log in or create an account',email:'Email',pass:'Password (at least 6 cha
 myTrips:'My trips',hostPanel:'Host panel',myList:'My homes',requests:'Booking requests',addNew:'+ New home',noTrips:'No bookings yet.',noReq:'No requests yet.',noList:'You have not listed a home yet.',
 st:{pending:'Pending',confirmed:'Confirmed',declined:'Declined',cancelled:'Cancelled'},confirm:'Confirm',decline:'Decline',cancel:'Cancel',hide:'Hide',show:'Show',del:'Delete',sure:'Sure? Tap again',
 fTitle:'Home name',fCity:'City',fArea:'Area (e.g. Bhurban)',fType:'Type',fPrice:'Price per night (PKR)',fGuests:'Max guests',fDesc:'Description',fAm:'Amenities',fHost:'Host name',fPhone:'WhatsApp number',fPhotos:'Photos (up to 5)',save:'Publish home',saving:'Saving…',saved:'Home listed!',
+pay:'Payment',payHow:'To secure your booking, send Rs {amt} to this account:',payNone:'Payment details coming soon. The host will contact you on WhatsApp.',txid:'Transaction ID',txSend:'Send transaction ID',txThanks:'Thank you! We will check the payment and confirm.',ps:{unpaid:'Payment due',submitted:'Payment being checked',verified:'Payment verified',refunded:'Refunded'},waitPay:'Waiting for payment check',commission:'Commission 20%',payout:'You receive',youGet:'You receive (80%)',admin:'Admin panel',aPay:'Check payments',aOut:'Host payouts',aSet:'Settings',aStats:'Totals',verify:'Verify',refund:'Refund',markPaid:'Mark host paid',noItems:'Nothing here.',earned:'Total commission',bookingsN:'Confirmed bookings',pMethod:'Method (JazzCash / Easypaisa / Bank)',pNumber:'Account number',pName:'Account holder name',saveSet:'Save',savedSet:'Saved.',
+bot:'Helper',botHi:'Hello! I am the Mehmaan helper. Tell me where, how many nights, guests and budget, e.g. "Murree 2 nights 4 guests under 10000". Or ask about payment, cancelling or listing a home.',botPh:'Type here…',botNone:'No homes match. Try another city or budget.',botFound:'Here are some homes:',botSugs:['Murree 2 nights 4 guests','Hunza room under 8000','How do I pay?','How do I list my home?'],
 review:'Write a review',revSend:'Send review',revThanks:'Thank you! Review added.',sample:'Sample',err:'Error:',
 types:{cottage:'Cottage',home:'Entire home',room:'Room',flat:'Flat'},
 cities:{murree:'Murree',swat:'Swat',hunza:'Hunza',naran:'Naran',gilgit:'Gilgit',skardu:'Skardu',islamabad:'Islamabad',lahore:'Lahore',karachi:'Karachi',other:'Other'},
 am:{},
 foot:'Mehmaan · Homes and rooms in Pakistan · Pay the host on arrival or by JazzCash/Easypaisa'}};
 
-const S={lang:'ur',city:'all',q:'',sort:0,onlyFav:false,fav:{},list:[],user:null};
+const S={lang:'ur',city:'all',q:'',sort:0,onlyFav:false,fav:{},list:[],user:null,admin:false,set:{}};
 try{const d=JSON.parse(localStorage.getItem('mehmaan')||'{}');S.lang=d.lang||'ur';S.fav=d.fav||{}}catch(e){}
 const save=()=>{try{localStorage.setItem('mehmaan',JSON.stringify({lang:S.lang,fav:S.fav}))}catch(e){}};
 const $=i=>document.getElementById(i);
@@ -194,12 +210,13 @@ function texts(){document.documentElement.lang=S.lang;
 $('langBtn').textContent=t('lang');$('tripsBtn').textContent=S.user?t('trips'):'';$('hostBtn').textContent=t('host');$('authBtn').textContent=S.user?t('logout'):t('login');
 $('h1').textContent=t('h1');$('sub').textContent=t('sub');$('q').placeholder=t('ph');$('sBtn').textContent=t('s');$('foot').textContent=t('foot');
 $('sort').innerHTML=t('sorts').map((x,i)=>`<option value="${i}"${i==S.sort?' selected':''}>${x}</option>`).join('');
-$('favBtn').textContent='♥ '+t('favs');$('favBtn').setAttribute('aria-pressed',S.onlyFav);$('tripsBtn').hidden=!S.user}
+$('favBtn').textContent='♥ '+t('favs');$('favBtn').setAttribute('aria-pressed',S.onlyFav);$('tripsBtn').hidden=!S.user;$('adminBtn').hidden=!S.admin;$('adminBtn').textContent=t('admin');$('botBtn').textContent='💬 '+t('bot')}
 function chips(){$('chips').innerHTML=['all',...CITIES].map(c=>`<button type="button" data-c="${c}" aria-pressed="${S.city===c}">${c==='all'?t('all'):t('cities')[c]}</button>`).join('')}
 
 async function load(){
  const [{data:ls,error},{data:rt}]=await Promise.all([sb.from('listings').select('*').eq('active',true).order('created_at',{ascending:false}),sb.from('listing_ratings').select('*')]);
  if(error){$('grid').innerHTML=`<p class="empty">${t('loadErr')}</p>`;return}
+ sb.from('app_settings').select('key,value').then(({data})=>{S.set=Object.fromEntries((data||[]).map(x=>[x.key,x.value]))});
  const R=Object.fromEntries((rt||[]).map(r=>[r.listing_id,r]));
  S.list=ls.map(l=>({...l,rating:R[l.id]?.rating??0,review_count:R[l.id]?.review_count??0}));list()}
 
@@ -220,8 +237,8 @@ async function openListing(id){const l=S.list.find(x=>x.id===id);if(!l)return;
  <div id="calc"></div><div class="meta" id="taken"></div><button class="go" type="submit" id="bGo">${t('book')}</button><div class="msg" id="bMsg"></div></form>
  <div id="revs"></div></div>`);
  let busy=[];
- const calc=()=>{const n=nightsOf($('bIn').value,$('bOut').value);if(!(n>0)){$('calc').innerHTML='';return 0}const sub=n*l.price,fee=Math.round(sub*.05);
-  $('calc').innerHTML=`<div class="meta" style="margin-top:10px">${pkr(l.price)} × ${n} ${t('nights')} = ${pkr(sub)}<br>${t('fee')} 5% = ${pkr(fee)}</div><div class="sum"><span>${t('total')}</span><span>${pkr(sub+fee)}</span></div>`;return n};
+ const calc=()=>{const n=nightsOf($('bIn').value,$('bOut').value);if(!(n>0)){$('calc').innerHTML='';return 0}const sub=n*l.price;
+  $('calc').innerHTML=`<div class="meta" style="margin-top:10px">${pkr(l.price)} × ${n} ${t('nights')}</div><div class="sum"><span>${t('total')}</span><span>${pkr(sub)}</span></div>`;return n};
  calc();['bIn','bOut'].forEach(i=>$(i).addEventListener('change',calc));
  sb.rpc('booked_dates',{p_listing:l.id}).then(({data})=>{busy=data||[];if(busy.length)$('taken').textContent=t('taken')+' '+busy.map(x=>x.check_in+' → '+x.check_out).join(', ')});
  sb.from('reviews').select('guest_name,rating,body,created_at').eq('listing_id',l.id).order('created_at',{ascending:false}).limit(20).then(({data})=>{if(data&&$('revs'))$('revs').innerHTML=data.map(r=>`<div class="rev">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)} — <b>${esc(r.guest_name||'')}</b><br>${esc(r.body||'')}</div>`).join('')});
@@ -231,11 +248,15 @@ async function openListing(id){const l=S.list.find(x=>x.id===id);if(!l)return;
   if(!n)return show('bad',esc(t('badDates')));if(g<1||g>l.max_guests)return show('bad',esc(t('tooMany')+' '+l.max_guests));
   if(busy.some(x=>ci<x.check_out&&co>x.check_in))return show('bad',esc(t('taken')));
   if(nm.length<2||ph.replace(/\D/g,'').length<7)return show('bad',esc(t('yourName')+' / '+t('yourPhone')));
-  $('bGo').disabled=true;const total=Math.round(n*l.price*1.05);
-  const {error}=await sb.from('bookings').insert({listing_id:l.id,guest_name:nm,guest_phone:ph,check_in:ci,check_out:co,guests:g,total});
+  $('bGo').disabled=true;
+  const {data:bk,error}=await sb.from('bookings').insert({listing_id:l.id,guest_name:nm,guest_phone:ph,check_in:ci,check_out:co,guests:g,total:0}).select().single();
   $('bGo').disabled=false;if(error)return show('bad',esc(t('err')+' '+error.message));
   const w=waNum(l.phone),txt=encodeURIComponent(`${t('waMsg')} ${l.title}, ${ci} → ${co}, ${g} ${t('guests')}, ${nm} ${ph}`);
-  show('good',esc(t('sent'))+(w?`<br><a class="wa" href="https://wa.me/${w}?text=${txt}" target="_blank" rel="noopener">${t('wa')}</a> <span class="meta">+${w}</span>`:''))})}
+  show('good',esc(t('sent'))+payBox(bk)+(w?`<br><a class="wa" href="https://wa.me/${w}?text=${txt}" target="_blank" rel="noopener">${t('wa')}</a> <span class="meta">+${w}</span>`:''));$('bGo').hidden=true})}
+
+function payBox(b){if(!b||!['unpaid','submitted'].includes(b.payment_status))return '';const s=S.set;
+ if(!s.pay_number)return `<div class="pay">${esc(t('payNone'))}</div>`;
+ return `<div class="pay"><b>${t('pay')}</b>${esc(t('payHow').replace('{amt}',Math.round(b.total).toLocaleString('en-PK')))}<br><b>${esc(s.pay_method)} · ${esc(s.pay_number)}</b>${s.pay_name?'<br>'+esc(s.pay_name):''}<label>${t('txid')}<input data-tx="${b.id}" maxlength="60" value="${esc(b.payment_ref||'')}"></label><button class="sm ok" type="button" data-txsend="${b.id}">${t('txSend')}</button><div class="msg" data-txm="${b.id}"></div></div>`}
 
 function openAuth(mode='in'){const up=mode==='up';
  openSheet(`<div class="pin"><h2>${t('authT')}</h2><form id="aform">${up?`<label>${t('name')}<input id="aNm" autocomplete="name" required></label>`:''}<label>${t('email')}<input id="aEm" type="email" autocomplete="email" required></label><label>${t('pass')}<input id="aPw" type="password" minlength="6" autocomplete="${up?'new-password':'current-password'}" required></label><button class="go" type="submit">${up?t('signup'):t('signin')}</button><div class="msg" id="aMsg"></div></form><p><button class="sm" type="button" id="aSw">${up?t('haveAcc'):t('noAcc')}</button></p></div>`);
@@ -249,7 +270,7 @@ function openAuth(mode='in'){const up=mode==='up';
 async function openTrips(){if(!S.user)return openAuth();
  const {data}=await sb.from('bookings').select('*,listings(title,city,phone)').eq('guest_id',S.user.id).order('created_at',{ascending:false});
  const td=today();
- openSheet(`<div class="pin"><h2>${t('myTrips')}</h2>${(data||[]).length?data.map(b=>`<div class="item"><b>${esc(b.listings?.title||'')}</b><span class="meta">${b.check_in} → ${b.check_out} · ${b.guests} ${t('guests')} · ${pkr(b.total)}</span><br><span class="st ${b.status}">${t('st')[b.status]}</span>
+ openSheet(`<div class="pin"><h2>${t('myTrips')}</h2>${(data||[]).length?data.map(b=>`<div class="item"><b>${esc(b.listings?.title||'')}</b><span class="meta">${b.check_in} → ${b.check_out} · ${b.guests} ${t('guests')} · ${pkr(b.total)}</span><br><span class="st ${b.status}">${t('st')[b.status]}</span> <span class="meta">${t('ps')[b.payment_status]}</span>${b.status==='pending'?payBox(b):''}
  <div class="acts">${b.status==='pending'||b.status==='confirmed'&&b.check_in>td?`<button class="sm no" type="button" data-cancel="${b.id}">${t('cancel')}</button>`:''}${b.status==='confirmed'&&b.check_out<=td?`<button class="sm" type="button" data-rev="${b.listing_id}">${t('review')}</button>`:''}${waNum(b.listings?.phone)?`<a class="sm" href="https://wa.me/${waNum(b.listings.phone)}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div><div data-revbox="${b.listing_id}"></div></div>`).join(''):`<p class="empty">${t('noTrips')}</p>`}</div>`)}
 
 async function openHost(tab='list'){if(!S.user)return openAuth();
@@ -257,10 +278,10 @@ async function openHost(tab='list'){if(!S.user)return openAuth();
  const tabs=`<div class="tabs"><button type="button" data-tab="list" aria-pressed="${tab==='list'}">${t('myList')}</button><button type="button" data-tab="req" aria-pressed="${tab==='req'}">${t('requests')} (${(bk||[]).filter(b=>b.status==='pending').length})</button><button type="button" data-tab="new" aria-pressed="${tab==='new'}">${t('addNew')}</button></div>`;
  let body='';
  if(tab==='list')body=(ls||[]).length?ls.map(l=>`<div class="item"><b>${esc(l.title)}</b><span class="meta">${t('cities')[l.city]} · ${pkr(l.price)} ${t('night')} · ${l.active?t('show'):t('hide')}</span><div class="acts"><button class="sm" type="button" data-toggle="${l.id}" data-on="${l.active}">${l.active?t('hide'):t('show')}</button><button class="sm no" type="button" data-del="${l.id}">${t('del')}</button></div></div>`).join(''):`<p class="empty">${t('noList')}</p>`;
- if(tab==='req')body=(bk||[]).length?bk.map(b=>`<div class="item"><b>${esc(b.listings.title)}</b><span class="meta">${b.check_in} → ${b.check_out} · ${b.guests} ${t('guests')} · ${pkr(b.total)}</span><br>${esc(b.guest_name)} · ${esc(b.guest_phone)} <span class="st ${b.status}">${t('st')[b.status]}</span><div class="acts">${b.status==='pending'?`<button class="sm ok" type="button" data-set="confirmed" data-b="${b.id}">${t('confirm')}</button><button class="sm no" type="button" data-set="declined" data-b="${b.id}">${t('decline')}</button>`:''}${waNum(b.guest_phone)?`<a class="sm" href="https://wa.me/${waNum(b.guest_phone)}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div><div class="msg" data-bm="${b.id}"></div></div>`).join(''):`<p class="empty">${t('noReq')}</p>`;
+ if(tab==='req')body=(bk||[]).length?bk.map(b=>`<div class="item"><b>${esc(b.listings.title)}</b><span class="meta">${b.check_in} → ${b.check_out} · ${b.guests} ${t('guests')} · ${pkr(b.total)}</span><br>${t('commission')}: ${pkr(b.commission)} · <b style="display:inline">${t('youGet')}: ${pkr(b.host_payout)}</b><br>${esc(b.guest_name)} · ${esc(b.guest_phone)} <span class="st ${b.status}">${t('st')[b.status]}</span> <span class="meta">${t('ps')[b.payment_status]}</span><div class="acts">${b.status==='pending'?(b.payment_status==='verified'?`<button class="sm ok" type="button" data-set="confirmed" data-b="${b.id}">${t('confirm')}</button>`:`<span class="meta">${t('waitPay')}</span>`)+`<button class="sm no" type="button" data-set="declined" data-b="${b.id}">${t('decline')}</button>`:''}${waNum(b.guest_phone)?`<a class="sm" href="https://wa.me/${waNum(b.guest_phone)}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div><div class="msg" data-bm="${b.id}"></div></div>`).join(''):`<p class="empty">${t('noReq')}</p>`;
  if(tab==='new')body=`<form id="lform" class="box"><label>${t('fTitle')}<input id="lT" required minlength="3" maxlength="80"></label>
  <div class="row"><label>${t('fCity')}<select id="lC">${CITIES.map(c=>`<option value="${c}">${t('cities')[c]}</option>`).join('')}</select></label><label>${t('fArea')}<input id="lA" maxlength="80"></label></div>
- <div class="row"><label>${t('fType')}<select id="lTy">${TYPES.map(c=>`<option value="${c}">${t('types')[c]}</option>`).join('')}</select></label><label>${t('fPrice')}<input id="lP" type="number" min="500" step="100" required></label></div>
+ <div class="row"><label>${t('fType')}<select id="lTy">${TYPES.map(c=>`<option value="${c}">${t('types')[c]}</option>`).join('')}</select></label><label>${t('fPrice')}<input id="lP" type="number" min="500" step="100" required></label></div><div class="meta">${t('commission')} · ${t('youGet')}</div>
  <div class="row"><label>${t('fGuests')}<input id="lG" type="number" min="1" max="30" value="4"></label><label>${t('fPhone')}<input id="lPh" type="tel" inputmode="tel" placeholder="03xx xxxxxxx"></label></div>
  <label>${t('fHost')}<input id="lH" maxlength="60" value="${esc(S.user.user_metadata?.full_name||'')}"></label>
  <label>${t('fDesc')}<textarea id="lD" rows="3" maxlength="2000"></textarea></label>
@@ -277,9 +298,58 @@ async function openHost(tab='list'){if(!S.user)return openAuth();
     m.className='msg on good';m.textContent=t('saved');await load();setTimeout(()=>openHost('list'),900)}
    catch(err){m.className='msg on bad';m.textContent=t('err')+' '+(err.message||err);$('lGo').disabled=false;$('lGo').textContent=t('save')}})}}
 
+function alertMsg(x){const m=document.querySelector('#panel .msg');if(m){m.className='msg on bad';m.textContent=t('err')+' '+x}}
+
+async function openAdmin(tab='pay'){if(!S.admin)return;
+ const {data:all}=await sb.from('bookings').select('*,listings(title,phone,host_name)').order('created_at',{ascending:false});const B=all||[];
+ const tabs=`<div class="tabs" style="flex-wrap:wrap">${[['pay',t('aPay')],['out',t('aOut')],['stats',t('aStats')],['set',t('aSet')]].map(([k,v])=>`<button type="button" data-atab="${k}" aria-pressed="${tab===k}">${v}</button>`).join('')}</div>`;
+ const row=b=>`<b>${esc(b.listings?.title||'')}</b><span class="meta">${b.check_in} → ${b.check_out} · ${esc(b.guest_name)} ${esc(b.guest_phone)}</span><br>${t('total')}: ${pkr(b.total)} · ${t('commission')}: ${pkr(b.commission)} · ${t('payout')}: ${pkr(b.host_payout)}`;
+ let body='';
+ if(tab==='pay'){const L=B.filter(b=>b.payment_status==='submitted');body=L.length?L.map(b=>`<div class="item">${row(b)}<br>${t('txid')}: <b style="display:inline">${esc(b.payment_ref)}</b><div class="acts"><button class="sm ok" type="button" data-ap="${b.id}|ps|verified">${t('verify')}</button><button class="sm no" type="button" data-ap="${b.id}|ps|refunded">${t('refund')}</button></div></div>`).join(''):`<p class="empty">${t('noItems')}</p>`}
+ if(tab==='out'){const L=B.filter(b=>b.payment_status==='verified'&&b.status==='confirmed'&&!b.host_paid);body=L.length?L.map(b=>`<div class="item">${row(b)}<br>${esc(b.listings?.host_name||'')} ${waNum(b.listings?.phone)?`· <a href="https://wa.me/${waNum(b.listings.phone)}" target="_blank" rel="noopener">+${waNum(b.listings.phone)}</a>`:''}<div class="acts"><button class="sm ok" type="button" data-ap="${b.id}|paid|1">${t('markPaid')}</button></div></div>`).join(''):`<p class="empty">${t('noItems')}</p>`}
+ if(tab==='stats'){const V=B.filter(b=>b.payment_status==='verified');body=`<div class="kpi"><div>${t('earned')}<b>${pkr(V.reduce((a,b)=>a+b.commission,0))}</b></div><div>${t('bookingsN')}<b>${B.filter(b=>b.status==='confirmed').length}</b></div><div>${t('aPay')}<b>${B.filter(b=>b.payment_status==='submitted').length}</b></div><div>${t('aOut')}<b>${pkr(B.filter(b=>b.payment_status==='verified'&&b.status==='confirmed'&&!b.host_paid).reduce((a,b)=>a+b.host_payout,0))}</b></div></div>`}
+ if(tab==='set'){const s=S.set;body=`<form id="setf" class="box"><label>${t('pMethod')}<input id="sM" value="${esc(s.pay_method||'')}" maxlength="40"></label><label>${t('pNumber')}<input id="sN" value="${esc(s.pay_number||'')}" maxlength="40"></label><label>${t('pName')}<input id="sNm" value="${esc(s.pay_name||'')}" maxlength="60"></label><button class="go" type="submit">${t('saveSet')}</button><div class="msg" id="sMsg"></div></form>`}
+ openSheet(`<div class="pin"><h2>${t('admin')}</h2>${tabs}${body}<div class="msg"></div></div>`);
+ if(tab==='set')$('setf').addEventListener('submit',async e=>{e.preventDefault();const rows=[['pay_method',$('sM').value.trim()],['pay_number',$('sN').value.trim()],['pay_name',$('sNm').value.trim()]].map(([key,value])=>({key,value}));
+  const {error}=await sb.from('app_settings').upsert(rows);const m=$('sMsg');m.className='msg on '+(error?'bad':'good');m.textContent=error?t('err')+' '+error.message:t('savedSet');if(!error)rows.forEach(x=>S.set[x.key]=x.value)})}
+
+// smart helper: understands city, nights, guests, budget, type and common questions, in Roman Urdu or English
+const CITY_WORDS={murree:['murree','muree','mari'],swat:['swat','kalam'],hunza:['hunza','karimabad'],naran:['naran','kaghan'],gilgit:['gilgit'],skardu:['skardu','shangrila'],islamabad:['islamabad','isb','pindi'],lahore:['lahore','lhr'],karachi:['karachi','khi','clifton']};
+const TYPE_WORDS={room:['kamra','room','kamre'],flat:['flat','apartment'],cottage:['cottage','cabin','hut'],home:['ghar','house','home','makan']};
+const FAQ=[{k:['adaigi','payment','pay','paise','jazzcash','easypaisa'],ur:'Booking ki darkhwast ke baad app aap ko account number dikhaye gi. Wahan raqam bhejein aur Transaction ID likhein. Tasdeeq ke baad mezbaan booking confirm karega.',en:'After you request a booking, the app shows the account to pay. Send the amount and enter the transaction ID. Once it is verified, the host confirms.'},
+{k:['cancel','wapas','refund'],ur:'"Meri bookings" mein ja kar Cancel dabayein. Agar adaigi ho chuki hai to raqam wapas karne ke liye hum se WhatsApp par rabta karein.',en:'Open "My trips" and tap Cancel. If you already paid, contact us on WhatsApp for a refund.'},
+{k:['list','mezbaan','host','apna ghar','commission'],ur:'"Ghar list karein" dabayein, account banayein aur ghar ki tafseel aur tasveerein daalein. Har booking par 20% commission kat-ta hai, 80% aap ko milta hai.',en:'Tap "List your home", create an account and add details and photos. Each booking has a 20% commission; you receive 80%.'},
+{k:['login','account','password'],ur:'Upar "Login" dabayein, phir "Naya account". Email confirm karne ke baad login karein.',en:'Tap "Log in" at the top, then "Create account". Confirm your email, then log in.'}];
+function botAnswer(q){const x=' '+q.toLowerCase()+' ';
+ const city=Object.keys(CITY_WORDS).find(c=>CITY_WORDS[c].some(w=>x.includes(w)));
+ const type=Object.keys(TYPE_WORDS).find(c=>TYPE_WORDS[c].some(w=>x.includes(' '+w)));
+ const num=re=>{const m=x.match(re);return m?+m[1].replace(/,/g,''):null};
+ const nights=num(/(\d+)\s*(raat|raatein|raaton|night|nights|din|days?)/);
+ const guests=num(/(\d+)\s*(log|afrad|bande|guests?|people|persons?|mehmaan|adults?)/);
+ let budget=num(/(\d[\d,]{2,})\s*(tak|under|max|se kam|budget|rs|rupay|rupees)?/);const kb=x.match(/(\d+)\s*k\b/);if(kb)budget=+kb[1]*1000;
+ if(!city&&!budget&&!guests){const f=FAQ.find(f=>f.k.some(k=>x.includes(k)));if(f)return {text:f[S.lang]};}
+ if(!city&&!type&&!budget&&!guests&&!nights)return {text:t('botHi')};
+ const per=budget;
+ let r=S.list.filter(l=>(!city||l.city===city)&&(!type||l.type===type)&&(!guests||l.max_guests>=guests)&&(!per||l.price<=per));
+ r.sort((a,b)=>b.rating-a.rating||a.price-b.price);r=r.slice(0,5);
+ if(!r.length)return {text:t('botNone')};
+ return {text:t('botFound'),items:r,nights}}
+function openBot(){openSheet(`<div class="pin"><h2>💬 ${t('bot')}</h2><div class="chat" id="chat"></div><div class="sugs" id="sugs">${t('botSugs').map(x=>`<button type="button" data-sug="${esc(x)}">${esc(x)}</button>`).join('')}</div><form class="cform" id="cform" style="margin-top:10px"><input id="cin" placeholder="${t('botPh')}" autocomplete="off"><button class="sm ok" type="submit">➤</button></form></div>`);
+ const say=(who,html)=>{const d=document.createElement('div');d.className='bub '+who;d.innerHTML=html;$('chat').append(d);$('chat').scrollTop=1e9};
+ say('bot',esc(t('botHi')));
+ const ask=q=>{if(!q.trim())return;say('me',esc(q));const a=botAnswer(q);setTimeout(()=>say('bot',esc(a.text)+(a.items||[]).map(l=>`<button class="mini" type="button" data-open="${l.id}"><b>${esc(l.title)}</b> · ${t('cities')[l.city]} · ${pkr(l.price)} ${t('night')}${a.nights?` · ${t('total')} ${pkr(l.price*a.nights)}`:''}</button>`).join('')),250)};
+ $('cform').addEventListener('submit',e=>{e.preventDefault();ask($('cin').value);$('cin').value=''});
+ $('sugs').addEventListener('click',e=>{const b=e.target.closest('[data-sug]');if(b)ask(b.dataset.sug)});
+ $('chat').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openListing(b.dataset.open)})}
+
 $('panel').addEventListener('click',async e=>{const el=e.target.closest('button');if(!el)return;const d=el.dataset;
  if('close' in d)return closeSheet();
  if(d.tab)return openHost(d.tab);
+ if(d.atab)return openAdmin(d.atab);
+ if(d.txsend){const v=(document.querySelector(`[data-tx="${d.txsend}"]`).value||'').trim();const m=document.querySelector(`[data-txm="${d.txsend}"]`);if(!v){m.className='msg on bad';m.textContent=t('txid');return}
+  const {error}=await sb.from('bookings').update({payment_ref:v,payment_status:'submitted'}).eq('id',d.txsend);m.className='msg on '+(error?'bad':'good');m.textContent=error?t('err')+' '+error.message:t('txThanks');return}
+ if(d.ap){const [id,field,val]=d.ap.split('|');const upd=field==='paid'?{host_paid:true}:{payment_status:val};if(val==='refunded')upd.status='cancelled';
+  const {error}=await sb.from('bookings').update(upd).eq('id',id);if(error){alertMsg(error.message);return}return openAdmin(field==='paid'?'out':'pay')}
  if(d.toggle){await sb.from('listings').update({active:d.on!=='true'}).eq('id',d.toggle);await load();return openHost('list')}
  if(d.del){if(!el.dataset.armed){el.dataset.armed=1;el.textContent=t('sure');return}await sb.from('listings').delete().eq('id',d.del);await load();return openHost('list')}
  if(d.set){const {error}=await sb.from('bookings').update({status:d.set}).eq('id',d.b);if(error){const m=document.querySelector(`[data-bm="${d.b}"]`);m.className='msg on bad';m.textContent=t('err')+' '+error.message;return}return openHost('req')}
@@ -303,8 +373,11 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 $('home').addEventListener('click',()=>{closeSheet();scrollTo({top:0,behavior:'smooth'})});
 $('hostBtn').addEventListener('click',()=>openHost(S.user?'list':'new'));
 $('tripsBtn').addEventListener('click',openTrips);
+$('adminBtn').addEventListener('click',()=>openAdmin('pay'));
+$('botBtn').addEventListener('click',openBot);
 $('authBtn').addEventListener('click',async()=>{if(S.user){await sb.auth.signOut()}else openAuth()});
-sb.auth.onAuthStateChange((_e,session)=>{S.user=session?.user||null;texts()});
+const checkAdmin=async()=>{S.admin=false;if(S.user){const {data}=await sb.rpc('is_admin');S.admin=!!data}texts()};
+sb.auth.onAuthStateChange((_e,session)=>{S.user=session?.user||null;texts();setTimeout(checkAdmin,0)});
 sb.auth.getSession().then(({data})=>{S.user=data.session?.user||null;texts()});
 texts();chips();load();
 }
