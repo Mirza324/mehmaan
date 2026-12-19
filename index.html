@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mehmaan — Pakistan mein ghar aur kamre book karein</title>
-<meta name="description" content="Murree, Swat, Hunza, Lahore, Karachi aur poore Pakistan mein ghar, kamre aur cottage raat ke hisaab se book karein.">
+<title>Mehmaan — Book homes and rooms in Pakistan</title>
+<meta name="description" content="Book homes, rooms and cottages by the night in Murree, Swat, Hunza, Lahore, Karachi and across Pakistan.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#fbf8f2;--card:#fff;--ink:#171a33;--mute:#5d6078;--line:#e6e0d3;--ind:#1d2a6b;--saf:#f2a900;--red:#d1495b;--grn:#1f9d55}
@@ -94,6 +95,11 @@ input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12
 .cform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.cform input{margin:0}
 .pay{background:#fff8e1;border:1px solid #f2d27a;border-radius:14px;padding:12px;margin-top:10px}
 .kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}.kpi div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.kpi b{display:block;font-size:22px}
+#map{height:380px;border-radius:18px;margin-bottom:18px;border:1px solid var(--line);z-index:1}
+.mapbox{height:220px;border-radius:14px;margin-top:10px;border:1px solid var(--line)}
+.idbox img{width:100%;max-width:220px;border-radius:10px;margin:6px 6px 0 0;border:1px solid var(--line)}
+.badge{display:inline-block;background:#e9f6ec;color:#14532d;border-radius:999px;padding:0 10px;font-size:13px;font-weight:700}
+.warn{background:#fff3cf;color:#7a5200;border-radius:12px;padding:10px 12px;margin-top:10px}
 footer{background:var(--ind);color:#c9cdee;padding:24px 0;font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -104,20 +110,21 @@ footer{background:var(--ind);color:#c9cdee;padding:24px 0;font-size:14px}
   <div class="top">
    <button class="logo" type="button" id="home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#f2a900"/><path d="M8 22 20 11l12 11v10H24v-7h-8v7H8z" fill="#1d2a6b"/></svg>Mehmaan</button>
    <div class="tb">
-    <button id="langBtn" type="button">English</button>
-    <button id="tripsBtn" type="button" hidden>Meri bookings</button>
-    <button id="hostBtn" class="hl" type="button">Ghar list karein</button>
+    <button id="langBtn" type="button">Urdu</button>
+    <button id="tripsBtn" type="button" hidden>My trips</button>
+    <button id="idBtn" type="button" hidden>My ID</button>
+    <button id="hostBtn" class="hl" type="button">List your home</button>
     <button id="adminBtn" type="button" hidden>Admin</button>
     <button id="authBtn" type="button">Login</button>
    </div>
   </div>
   <div class="hero">
    <div>
-    <h1 id="h1">Pakistan mein rehne ki behtareen jagah dhoondein</h1>
-    <p id="sub">Murree, Swat, Hunza, Lahore aur Karachi mein ghar, kamre aur cottage, raat ke hisaab se book karein.</p>
-    <form class="search" id="sform"><input id="q" type="search" aria-label="Search" placeholder="Shehar ya jagah ka naam…"><button id="sBtn" type="submit">Talaash</button></form>
+    <h1 id="h1">Find the best place to stay in Pakistan</h1>
+    <p id="sub">Homes, rooms and cottages in Murree, Swat, Hunza, Lahore and Karachi, booked by the night.</p>
+    <form class="search" id="sform"><input id="q" type="search" aria-label="Search" placeholder="City or place…"><button id="sBtn" type="submit">Search</button></form>
    </div>
-   <svg viewBox="0 0 600 340" role="img" aria-label="Pahar aur cottage">
+   <svg viewBox="0 0 600 340" role="img" aria-label="Mountains and a cottage">
     <rect width="600" height="340" fill="#f6b847"/><circle cx="470" cy="90" r="44" fill="#fff3cf"/>
     <path d="M0 230 140 70l90 100 80-90 140 150 150-120v230H0z" fill="#2f3f8f"/>
     <path d="M140 70l40 46-22-6-18 16-14-14-22 8zM310 80l36 40-20-4-16 14-16-12z" fill="#fff"/>
@@ -131,17 +138,19 @@ footer{background:var(--ind);color:#c9cdee;padding:24px 0;font-size:14px}
 
 <main class="wrap">
  <div class="chips" id="chips"></div>
- <div class="tools"><select id="sort" aria-label="Sort"></select><button type="button" id="favBtn" aria-pressed="false">♥</button></div>
+ <div class="tools"><select id="sort" aria-label="Sort"></select><button type="button" id="favBtn" aria-pressed="false">♥</button><button type="button" id="mapBtn" aria-pressed="false">Map</button><button type="button" id="nearBtn">Near me</button></div>
+ <div id="map" hidden></div>
  <div class="grid" id="grid"><p class="load">Loading…</p></div>
 </main>
 
 <footer><div class="wrap" id="foot">Mehmaan · Pakistan</div></footer>
 
-<button id="botBtn" type="button">💬 Madadgar</button>
+<button id="botBtn" type="button">💬 Helper</button>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="panel" id="panel"></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
 const SB_URL='https://lnbycgbpxuyrnpqyrnyo.supabase.co';
@@ -152,7 +161,7 @@ const CITIES=['murree','swat','hunza','naran','gilgit','skardu','islamabad','lah
 const TYPES=['cottage','home','room','flat'];
 const AMEN=['WiFi','AC','Heater','Kitchen','Parking','Breakfast','Backup power','Security','Mountain view','River view','Lake view','Sea view','Garden','BBQ','Lift'];
 const T={
-ur:{lang:'English',trips:'Meri bookings',host:'Ghar list karein',login:'Login',logout:'Logout',h1:'Pakistan mein rehne ki behtareen jagah dhoondein',sub:'Murree, Swat, Hunza, Lahore aur Karachi mein ghar, kamre aur cottage, raat ke hisaab se book karein.',ph:'Shehar ya jagah ka naam…',s:'Talaash',all:'Sab',sorts:['Pehle naye','Sasta pehle','Mehnga pehle','Behtareen rating'],favs:'Pasandeeda',night:'/ raat',guests:'mehmaan',checkin:'Aamad',checkout:'Rawangi',total:'Kul',nights:'raatein',fee:'Service fee',book:'Booking ki darkhwast bhejein',hostBy:'Mezbaan',reviews:'review',newL:'Naya',none:'Is talaash mein koi ghar nahin mila.',loadErr:'Ghar load nahin ho sake. Internet check karein.',
+ur:{lang:'English',idT:'Meri pehchan',idBtn:'Pehchan',idWhy:'Hifazat ke liye har mehmaan aur mezbaan ki pehchan zaroori hai. Shanakhti card ki tasveerein sirf aap aur admin dekh sakte hain.',idFront:'Shanakhti card (aage)',idBack:'Shanakhti card (peeche)',selfie:'Selfie (card haath mein pakar kar)',idSend:'Tasdeeq ke liye bhejein',idSent:'Bhej diya. Admin check kar ke tasdeeq karega.',ids:{none:'Pehchan nahin di',pending:'Tasdeeq ka intezar',verified:'Tasdeeq shuda ✓',rejected:'Rad kar di gayi, dobara bhejein'},needId:'Booking se pehle apni pehchan ki tasdeeq karwayein.',hostNeedId:'Aap ka ghar tab nazar aaye ga jab aap ki pehchan ki tasdeeq ho jaye gi.',verifyNow:'Pehchan ki tasdeeq karein',aId:'Pehchan check',reject:'Rad',verified:'Tasdeeq shuda',map:'Naqsha',near:'Mere qareeb',noGeo:'Location nahin mil saki. Phone mein location on karein.',km:'km door',pickLoc:'Naqshe par ghar ki jagah tap karein',myLoc:'Meri location',locSet:'Jagah lag gayi',needLoc:'Naqshe par ghar ki jagah lagayein.',where:'Jagah',trips:'Meri bookings',host:'Ghar list karein',login:'Login',logout:'Logout',h1:'Pakistan mein rehne ki behtareen jagah dhoondein',sub:'Murree, Swat, Hunza, Lahore aur Karachi mein ghar, kamre aur cottage, raat ke hisaab se book karein.',ph:'Shehar ya jagah ka naam…',s:'Talaash',all:'Sab',sorts:['Pehle naye','Sasta pehle','Mehnga pehle','Behtareen rating'],favs:'Pasandeeda',night:'/ raat',guests:'mehmaan',checkin:'Aamad',checkout:'Rawangi',total:'Kul',nights:'raatein',fee:'Service fee',book:'Booking ki darkhwast bhejein',hostBy:'Mezbaan',reviews:'review',newL:'Naya',none:'Is talaash mein koi ghar nahin mila.',loadErr:'Ghar load nahin ho sake. Internet check karein.',
 badDates:'Rawangi ki tareekh aamad ke baad honi chahiye.',tooMany:'Is ghar mein zyada se zyada mehmaan:',taken:'Yeh tareekhein pehle se book hain:',needLogin:'Booking ke liye pehle login karein.',sent:'Darkhwast bhej di gayi! Mezbaan confirm karega. Status "Meri bookings" mein dekhein.',wa:'Mezbaan ko WhatsApp karein',waMsg:'Assalam o alaikum, Mehmaan app se booking ki darkhwast:',yourName:'Aap ka naam',yourPhone:'Aap ka phone',
 authT:'Login ya account banayein',email:'Email',pass:'Password (kam se kam 6 harf)',name:'Naam',signin:'Login',signup:'Naya account',haveAcc:'Pehle se account hai? Login',noAcc:'Account nahin hai? Naya banayein',checkMail:'Account ban gaya. Apni email kholein aur confirm link dabayein, phir login karein.',
 myTrips:'Meri bookings',hostPanel:'Mezbaan panel',myList:'Mere ghar',requests:'Booking darkhwastein',addNew:'+ Naya ghar',noTrips:'Abhi koi booking nahin.',noReq:'Abhi koi darkhwast nahin.',noList:'Abhi koi ghar list nahin kiya.',
@@ -165,7 +174,7 @@ types:{cottage:'Cottage',home:'Poora ghar',room:'Kamra',flat:'Flat'},
 cities:{murree:'Murree',swat:'Swat',hunza:'Hunza',naran:'Naran',gilgit:'Gilgit',skardu:'Skardu',islamabad:'Islamabad',lahore:'Lahore',karachi:'Karachi',other:'Doosra'},
 am:{'WiFi':'WiFi','AC':'AC','Heater':'Heater','Kitchen':'Kitchen','Parking':'Parking','Breakfast':'Nashta','Backup power':'Backup bijli','Security':'Security','Mountain view':'Pahar ka nazara','River view':'Darya ka nazara','Lake view':'Jheel ka nazara','Sea view':'Samandar ka nazara','Garden':'Baagh','BBQ':'BBQ','Lift':'Lift','Glacier view':'Glacier ka nazara','Walk to Mall':'Mall Road paidal'},
 foot:'Mehmaan · Pakistan mein ghar aur kamre · Adaigi mezbaan ko pohanch kar ya JazzCash/Easypaisa se'},
-en:{lang:'Roman Urdu',trips:'My trips',host:'List your home',login:'Log in',logout:'Log out',h1:'Find the best place to stay in Pakistan',sub:'Homes, rooms and cottages in Murree, Swat, Hunza, Lahore and Karachi, booked by the night.',ph:'City or place…',s:'Search',all:'All',sorts:['Newest','Price: low to high','Price: high to low','Top rated'],favs:'Saved',night:'/ night',guests:'guests',checkin:'Check-in',checkout:'Check-out',total:'Total',nights:'nights',fee:'Service fee',book:'Request to book',hostBy:'Hosted by',reviews:'reviews',newL:'New',none:'No homes match this search.',loadErr:'Could not load homes. Check your internet.',
+en:{lang:'Urdu',idT:'My ID',idBtn:'My ID',idWhy:'For safety, every guest and host must verify their identity. Only you and the admin can see your ID photos.',idFront:'ID card (front)',idBack:'ID card (back)',selfie:'Selfie holding your ID card',idSend:'Send for verification',idSent:'Sent. The admin will check and verify.',ids:{none:'Not verified',pending:'Waiting for check',verified:'Verified ✓',rejected:'Rejected, please send again'},needId:'Please verify your identity before booking.',hostNeedId:'Your home will show once your identity is verified.',verifyNow:'Verify my ID',aId:'Check IDs',reject:'Reject',verified:'Verified',map:'Map',near:'Near me',noGeo:'Could not get your location. Turn location on.',km:'km away',pickLoc:'Tap the map to set the home location',myLoc:'My location',locSet:'Location set',needLoc:'Set the home location on the map.',where:'Location',trips:'My trips',host:'List your home',login:'Log in',logout:'Log out',h1:'Find the best place to stay in Pakistan',sub:'Homes, rooms and cottages in Murree, Swat, Hunza, Lahore and Karachi, booked by the night.',ph:'City or place…',s:'Search',all:'All',sorts:['Newest','Price: low to high','Price: high to low','Top rated'],favs:'Saved',night:'/ night',guests:'guests',checkin:'Check-in',checkout:'Check-out',total:'Total',nights:'nights',fee:'Service fee',book:'Request to book',hostBy:'Hosted by',reviews:'reviews',newL:'New',none:'No homes match this search.',loadErr:'Could not load homes. Check your internet.',
 badDates:'Check-out must be after check-in.',tooMany:'Max guests for this home:',taken:'These dates are already booked:',needLogin:'Please log in to book.',sent:'Request sent! The host will confirm. Track it in "My trips".',wa:'WhatsApp the host',waMsg:'Hello, booking request from the Mehmaan app:',yourName:'Your name',yourPhone:'Your phone',
 authT:'Log in or create an account',email:'Email',pass:'Password (at least 6 characters)',name:'Name',signin:'Log in',signup:'Create account',haveAcc:'Have an account? Log in',noAcc:'No account? Create one',checkMail:'Account created. Open your email, tap the confirm link, then log in.',
 myTrips:'My trips',hostPanel:'Host panel',myList:'My homes',requests:'Booking requests',addNew:'+ New home',noTrips:'No bookings yet.',noReq:'No requests yet.',noList:'You have not listed a home yet.',
@@ -179,8 +188,8 @@ cities:{murree:'Murree',swat:'Swat',hunza:'Hunza',naran:'Naran',gilgit:'Gilgit',
 am:{},
 foot:'Mehmaan · Homes and rooms in Pakistan · Pay the host on arrival or by JazzCash/Easypaisa'}};
 
-const S={lang:'ur',city:'all',q:'',sort:0,onlyFav:false,fav:{},list:[],user:null,admin:false,set:{}};
-try{const d=JSON.parse(localStorage.getItem('mehmaan')||'{}');S.lang=d.lang||'ur';S.fav=d.fav||{}}catch(e){}
+const S={lang:'en',profile:null,me:null,showMap:false,city:'all',q:'',sort:0,onlyFav:false,fav:{},list:[],user:null,admin:false,set:{}};
+try{const d=JSON.parse(localStorage.getItem('mehmaan')||'{}');S.lang=d.lang||'en';S.fav=d.fav||{}}catch(e){}
 const save=()=>{try{localStorage.setItem('mehmaan',JSON.stringify({lang:S.lang,fav:S.fav}))}catch(e){}};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -210,7 +219,7 @@ function texts(){document.documentElement.lang=S.lang;
 $('langBtn').textContent=t('lang');$('tripsBtn').textContent=S.user?t('trips'):'';$('hostBtn').textContent=t('host');$('authBtn').textContent=S.user?t('logout'):t('login');
 $('h1').textContent=t('h1');$('sub').textContent=t('sub');$('q').placeholder=t('ph');$('sBtn').textContent=t('s');$('foot').textContent=t('foot');
 $('sort').innerHTML=t('sorts').map((x,i)=>`<option value="${i}"${i==S.sort?' selected':''}>${x}</option>`).join('');
-$('favBtn').textContent='♥ '+t('favs');$('favBtn').setAttribute('aria-pressed',S.onlyFav);$('tripsBtn').hidden=!S.user;$('adminBtn').hidden=!S.admin;$('adminBtn').textContent=t('admin');$('botBtn').textContent='💬 '+t('bot')}
+$('favBtn').textContent='♥ '+t('favs');$('favBtn').setAttribute('aria-pressed',S.onlyFav);$('tripsBtn').hidden=!S.user;$('adminBtn').hidden=!S.admin;$('adminBtn').textContent=t('admin');$('botBtn').textContent='💬 '+t('bot');$('idBtn').hidden=!S.user;$('idBtn').textContent=t('idBtn');$('mapBtn').textContent=t('map');$('nearBtn').textContent=t('near');$('mapBtn').setAttribute('aria-pressed',S.showMap)}
 function chips(){$('chips').innerHTML=['all',...CITIES].map(c=>`<button type="button" data-c="${c}" aria-pressed="${S.city===c}">${c==='all'?t('all'):t('cities')[c]}</button>`).join('')}
 
 async function load(){
@@ -222,8 +231,8 @@ async function load(){
 
 function list(){const q=S.q.trim().toLowerCase();
  const r=S.list.filter(l=>(S.city==='all'||l.city===S.city)&&(!S.onlyFav||S.fav[l.id])&&(!q||[l.title,l.area,T.ur.cities[l.city],T.en.cities[l.city]].join(' ').toLowerCase().includes(q)));
- if(S.sort==1)r.sort((a,b)=>a.price-b.price);if(S.sort==2)r.sort((a,b)=>b.price-a.price);if(S.sort==3)r.sort((a,b)=>b.rating-a.rating);
- $('grid').innerHTML=r.length?r.map(l=>`<div class="card" role="button" tabindex="0" data-id="${l.id}"><div class="art">${cover(l)}<button class="fav" type="button" data-f="${l.id}" aria-label="Save">${heart(S.fav[l.id])}</button></div><div class="body"><h3>${esc(l.title)}</h3><div class="meta">${t('cities')[l.city]}${l.area?' · '+esc(l.area):''} · ${t('types')[l.type]} · ${l.max_guests} ${t('guests')}</div><div class="price">${pkr(l.price)} <span>${t('night')}</span> &nbsp; <span class="rate">${rateTxt(l)}</span></div></div></div>`).join(''):`<p class="empty">${t('none')}</p>`}
+ if(S.sort==1)r.sort((a,b)=>a.price-b.price);if(S.sort==2)r.sort((a,b)=>b.price-a.price);if(S.sort==3)r.sort((a,b)=>b.rating-a.rating);if(S.me)r.sort((a,b)=>dist(a)-dist(b));drawMap(r);
+ $('grid').innerHTML=r.length?r.map(l=>`<div class="card" role="button" tabindex="0" data-id="${l.id}"><div class="art">${cover(l)}<button class="fav" type="button" data-f="${l.id}" aria-label="Save">${heart(S.fav[l.id])}</button></div><div class="body"><h3>${esc(l.title)}</h3><div class="meta">${t('cities')[l.city]}${l.area?' · '+esc(l.area):''} · ${t('types')[l.type]} · ${l.max_guests} ${t('guests')}</div><div class="price">${pkr(l.price)} <span>${t('night')}</span> &nbsp; <span class="rate">${rateTxt(l)}</span>${S.me&&l.lat?` <span class="meta">· ${dist(l).toFixed(0)} ${t('km')}</span>`:''}</div></div></div>`).join(''):`<p class="empty">${t('none')}</p>`}
 
 async function openListing(id){const l=S.list.find(x=>x.id===id);if(!l)return;
  const a=today(),d=new Date();d.setDate(d.getDate()+2);const b=iso(d);
@@ -235,7 +244,8 @@ async function openListing(id){const l=S.list.find(x=>x.id===id);if(!l)return;
  <div class="row"><label>${t('guests')}<input type="number" id="bG" min="1" max="${l.max_guests}" value="${Math.min(2,l.max_guests)}"></label><label>${t('yourPhone')}<input type="tel" id="bPh" inputmode="tel" placeholder="03xx xxxxxxx" autocomplete="tel"></label></div>
  <label>${t('yourName')}<input id="bNm" autocomplete="name" value="${esc(S.user?.user_metadata?.full_name||'')}"></label>
  <div id="calc"></div><div class="meta" id="taken"></div><button class="go" type="submit" id="bGo">${t('book')}</button><div class="msg" id="bMsg"></div></form>
- <div id="revs"></div></div>`);
+ ${l.lat?`<div class="mapbox" id="lmap"></div>`:''}<div id="revs"></div></div>`);
+ if(l.lat)setTimeout(()=>miniMap('lmap',l.lat,l.lng),50);
  let busy=[];
  const calc=()=>{const n=nightsOf($('bIn').value,$('bOut').value);if(!(n>0)){$('calc').innerHTML='';return 0}const sub=n*l.price;
   $('calc').innerHTML=`<div class="meta" style="margin-top:10px">${pkr(l.price)} × ${n} ${t('nights')}</div><div class="sum"><span>${t('total')}</span><span>${pkr(sub)}</span></div>`;return n};
@@ -248,9 +258,10 @@ async function openListing(id){const l=S.list.find(x=>x.id===id);if(!l)return;
   if(!n)return show('bad',esc(t('badDates')));if(g<1||g>l.max_guests)return show('bad',esc(t('tooMany')+' '+l.max_guests));
   if(busy.some(x=>ci<x.check_out&&co>x.check_in))return show('bad',esc(t('taken')));
   if(nm.length<2||ph.replace(/\D/g,'').length<7)return show('bad',esc(t('yourName')+' / '+t('yourPhone')));
+  if(!S.profile||S.profile.id_status!=='verified')return show('bad',esc(t('needId'))+`<br><button class="sm ok" type="button" data-myid="1">${t('verifyNow')}</button>`);
   $('bGo').disabled=true;
   const {data:bk,error}=await sb.from('bookings').insert({listing_id:l.id,guest_name:nm,guest_phone:ph,check_in:ci,check_out:co,guests:g,total:0}).select().single();
-  $('bGo').disabled=false;if(error)return show('bad',esc(t('err')+' '+error.message));
+  $('bGo').disabled=false;if(error)return show('bad',esc(/ID_NOT_VERIFIED/.test(error.message)?t('needId'):t('err')+' '+error.message));
   const w=waNum(l.phone),txt=encodeURIComponent(`${t('waMsg')} ${l.title}, ${ci} → ${co}, ${g} ${t('guests')}, ${nm} ${ph}`);
   show('good',esc(t('sent'))+payBox(bk)+(w?`<br><a class="wa" href="https://wa.me/${w}?text=${txt}" target="_blank" rel="noopener">${t('wa')}</a> <span class="meta">+${w}</span>`:''));$('bGo').hidden=true})}
 
@@ -286,28 +297,64 @@ async function openHost(tab='list'){if(!S.user)return openAuth();
  <label>${t('fHost')}<input id="lH" maxlength="60" value="${esc(S.user.user_metadata?.full_name||'')}"></label>
  <label>${t('fDesc')}<textarea id="lD" rows="3" maxlength="2000"></textarea></label>
  <label>${t('fAm')}</label><div class="checks">${AMEN.map((a,i)=>`<label><input type="checkbox" id="am${i}" value="${a}">${amName(a)}</label>`).join('')}</div>
+ <label>${t('where')}</label><div class="meta">${t('pickLoc')}</div><div class="mapbox" id="pmap"></div><button class="sm" type="button" id="locBtn">📍 ${t('myLoc')}</button> <span class="meta" id="locTxt"></span>
  <label>${t('fPhotos')}<input id="lF" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><div class="thumbs" id="thumbs"></div>
  <button class="go" type="submit" id="lGo">${t('save')}</button><div class="msg" id="lMsg"></div></form>`;
- openSheet(`<div class="pin"><h2>${t('hostPanel')}</h2>${tabs}${body}</div>`);
- if(tab==='new'){$('lF').addEventListener('change',e=>{$('thumbs').innerHTML='';[...e.target.files].slice(0,5).forEach(f=>{const i=document.createElement('img');i.src=URL.createObjectURL(f);$('thumbs').append(i)})});
+ const idw=S.profile?.id_status==='verified'?'':`<div class="warn">${esc(t('hostNeedId'))} <button class="sm ok" type="button" data-myid="1">${t('verifyNow')}</button></div>`;
+ openSheet(`<div class="pin"><h2>${t('hostPanel')}</h2>${idw}${tabs}${body}</div>`);
+ if(tab==='new'){let pick=null;setTimeout(()=>{pick=pickMap('pmap')},50);$('locBtn').addEventListener('click',()=>geo(p=>{pick&&pick.set(p.lat,p.lng)}));
+  $('lF').addEventListener('change',e=>{$('thumbs').innerHTML='';[...e.target.files].slice(0,5).forEach(f=>{const i=document.createElement('img');i.src=URL.createObjectURL(f);$('thumbs').append(i)})});
   $('lform').addEventListener('submit',async e=>{e.preventDefault();const m=$('lMsg');$('lGo').disabled=true;$('lGo').textContent=t('saving');
    try{const photos=[];for(const f of [...$('lF').files].slice(0,5)){const ext=(f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z]/g,'');const path=`${S.user.id}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
      const {error}=await sb.storage.from('listing-photos').upload(path,f,{contentType:f.type});if(error)throw error;photos.push(sb.storage.from('listing-photos').getPublicUrl(path).data.publicUrl)}
-    const row={title:$('lT').value.trim(),city:$('lC').value,area:$('lA').value.trim()||null,type:$('lTy').value,price:+$('lP').value,max_guests:+$('lG').value||1,phone:$('lPh').value.trim()||null,host_name:$('lH').value.trim()||null,description:$('lD').value.trim()||null,amenities:AMEN.filter((a,i)=>$('am'+i).checked),photos};
+    const loc=pick&&pick.get();if(!loc)throw new Error(t('needLoc'));
+    const row={lat:loc.lat,lng:loc.lng,title:$('lT').value.trim(),city:$('lC').value,area:$('lA').value.trim()||null,type:$('lTy').value,price:+$('lP').value,max_guests:+$('lG').value||1,phone:$('lPh').value.trim()||null,host_name:$('lH').value.trim()||null,description:$('lD').value.trim()||null,amenities:AMEN.filter((a,i)=>$('am'+i).checked),photos};
     const {error}=await sb.from('listings').insert(row);if(error)throw error;
     m.className='msg on good';m.textContent=t('saved');await load();setTimeout(()=>openHost('list'),900)}
    catch(err){m.className='msg on bad';m.textContent=t('err')+' '+(err.message||err);$('lGo').disabled=false;$('lGo').textContent=t('save')}})}}
+
+async function loadProfile(){S.profile=null;if(!S.user)return;const {data}=await sb.from('profiles').select('*').eq('id',S.user.id).maybeSingle();S.profile=data}
+
+async function openId(){if(!S.user)return openAuth();await loadProfile();const p=S.profile||{};const st=p.id_status||'none';
+ const locked=st==='verified'||st==='pending';
+ openSheet(`<div class="pin"><h2>${t('idT')}</h2><p class="meta">${esc(t('idWhy'))}</p><p><span class="${st==='verified'?'badge':'st pending'}">${t('ids')[st]}</span></p>
+ ${locked?'':`<form id="idf" class="box"><label>${t('name')}<input id="iN" required maxlength="80" value="${esc(p.full_name||S.user.user_metadata?.full_name||'')}"></label><label>${t('yourPhone')}<input id="iP" type="tel" required maxlength="20" value="${esc(p.phone||'')}"></label>
+ <label>${t('idFront')}<input id="iF" type="file" accept="image/*" required></label><label>${t('idBack')}<input id="iB" type="file" accept="image/*"></label><label>${t('selfie')}<input id="iS" type="file" accept="image/*" capture="user" required></label>
+ <button class="go" type="submit" id="iGo">${t('idSend')}</button><div class="msg" id="iMsg"></div></form>`}</div>`);
+ if(locked)return;
+ $('idf').addEventListener('submit',async e=>{e.preventDefault();const m=$('iMsg');$('iGo').disabled=true;$('iGo').textContent=t('saving');
+  try{const up=async(f,tag)=>{if(!f)return null;const ext=(f.type.split('/')[1]||'jpg').replace(/[^a-z]/g,'');const path=`${S.user.id}/${tag}-${Date.now()}.${ext}`;const {error}=await sb.storage.from('id-docs').upload(path,f,{contentType:f.type});if(error)throw error;return path};
+   const row={id:S.user.id,full_name:$('iN').value.trim(),phone:$('iP').value.trim(),id_front:await up($('iF').files[0],'front'),id_back:await up($('iB').files[0],'back'),selfie:await up($('iS').files[0],'selfie')};
+   const {error}=await sb.from('profiles').upsert(row);if(error)throw error;await loadProfile();m.className='msg on good';m.textContent=t('idSent');$('iGo').hidden=true}
+  catch(err){m.className='msg on bad';m.textContent=t('err')+' '+(err.message||err);$('iGo').disabled=false;$('iGo').textContent=t('idSend')}})}
+
+// maps (OpenStreetMap through Leaflet)
+const TILE='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',ATTR='© OpenStreetMap';
+let bigMap=null,bigLayer=null;
+function dist(l){if(!S.me||l.lat==null)return 1e9;const R=6371,toR=x=>x*Math.PI/180,dLa=toR(l.lat-S.me.lat),dLo=toR(l.lng-S.me.lng);const a=Math.sin(dLa/2)**2+Math.cos(toR(S.me.lat))*Math.cos(toR(l.lat))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(a))}
+function drawMap(r){if(!S.showMap||!window.L)return;if(!bigMap){bigMap=L.map('map').setView([30.5,70],5);L.tileLayer(TILE,{maxZoom:18,attribution:ATTR}).addTo(bigMap);bigLayer=L.layerGroup().addTo(bigMap)}
+ bigLayer.clearLayers();const pts=[];r.filter(l=>l.lat!=null).forEach(l=>{pts.push([l.lat,l.lng]);const m=L.marker([l.lat,l.lng]).addTo(bigLayer);const div=document.createElement('div');div.innerHTML=`<b>${esc(l.title)}</b><br>${pkr(l.price)} ${t('night')}<br>`;const b=document.createElement('button');b.className='sm';b.type='button';b.textContent='→';b.onclick=()=>openListing(l.id);div.append(b);m.bindPopup(div)});
+ if(S.me)L.circleMarker([S.me.lat,S.me.lng],{radius:8,color:'#d1495b'}).addTo(bigLayer);
+ setTimeout(()=>{bigMap.invalidateSize();if(pts.length)bigMap.fitBounds(pts,{padding:[30,30],maxZoom:12})},60)}
+function miniMap(id,lat,lng){if(!window.L||!$(id))return;const m=L.map(id,{scrollWheelZoom:false}).setView([lat,lng],13);L.tileLayer(TILE,{maxZoom:18,attribution:ATTR}).addTo(m);L.circle([lat,lng],{radius:300,color:'#1d2a6b'}).addTo(m)}
+function pickMap(id){if(!window.L||!$(id))return null;const m=L.map(id).setView([30.5,70],5);L.tileLayer(TILE,{maxZoom:18,attribution:ATTR}).addTo(m);let mk=null,v=null;
+ const set=(lat,lng)=>{v={lat:+lat.toFixed(5),lng:+lng.toFixed(5)};if(mk)mk.setLatLng([lat,lng]);else mk=L.marker([lat,lng]).addTo(m);m.setView([lat,lng],Math.max(m.getZoom(),14));$('locTxt').textContent=t('locSet')+' ✓'};
+ m.on('click',e=>set(e.latlng.lat,e.latlng.lng));return {set,get:()=>v}}
+function geo(cb){if(!navigator.geolocation){alertMsg(t('noGeo'));return}navigator.geolocation.getCurrentPosition(p=>cb({lat:p.coords.latitude,lng:p.coords.longitude}),()=>{const g=document.querySelector('#panel .msg');if(g&&$('sheet').classList.contains('on')){g.className='msg on bad';g.textContent=t('noGeo')}else alert(t('noGeo'))},{enableHighAccuracy:true,timeout:10000})}
 
 function alertMsg(x){const m=document.querySelector('#panel .msg');if(m){m.className='msg on bad';m.textContent=t('err')+' '+x}}
 
 async function openAdmin(tab='pay'){if(!S.admin)return;
  const {data:all}=await sb.from('bookings').select('*,listings(title,phone,host_name)').order('created_at',{ascending:false});const B=all||[];
- const tabs=`<div class="tabs" style="flex-wrap:wrap">${[['pay',t('aPay')],['out',t('aOut')],['stats',t('aStats')],['set',t('aSet')]].map(([k,v])=>`<button type="button" data-atab="${k}" aria-pressed="${tab===k}">${v}</button>`).join('')}</div>`;
+ const tabs=`<div class="tabs" style="flex-wrap:wrap">${[['pay',t('aPay')],['ids',t('aId')],['out',t('aOut')],['stats',t('aStats')],['set',t('aSet')]].map(([k,v])=>`<button type="button" data-atab="${k}" aria-pressed="${tab===k}">${v}</button>`).join('')}</div>`;
  const row=b=>`<b>${esc(b.listings?.title||'')}</b><span class="meta">${b.check_in} → ${b.check_out} · ${esc(b.guest_name)} ${esc(b.guest_phone)}</span><br>${t('total')}: ${pkr(b.total)} · ${t('commission')}: ${pkr(b.commission)} · ${t('payout')}: ${pkr(b.host_payout)}`;
  let body='';
  if(tab==='pay'){const L=B.filter(b=>b.payment_status==='submitted');body=L.length?L.map(b=>`<div class="item">${row(b)}<br>${t('txid')}: <b style="display:inline">${esc(b.payment_ref)}</b><div class="acts"><button class="sm ok" type="button" data-ap="${b.id}|ps|verified">${t('verify')}</button><button class="sm no" type="button" data-ap="${b.id}|ps|refunded">${t('refund')}</button></div></div>`).join(''):`<p class="empty">${t('noItems')}</p>`}
  if(tab==='out'){const L=B.filter(b=>b.payment_status==='verified'&&b.status==='confirmed'&&!b.host_paid);body=L.length?L.map(b=>`<div class="item">${row(b)}<br>${esc(b.listings?.host_name||'')} ${waNum(b.listings?.phone)?`· <a href="https://wa.me/${waNum(b.listings.phone)}" target="_blank" rel="noopener">+${waNum(b.listings.phone)}</a>`:''}<div class="acts"><button class="sm ok" type="button" data-ap="${b.id}|paid|1">${t('markPaid')}</button></div></div>`).join(''):`<p class="empty">${t('noItems')}</p>`}
  if(tab==='stats'){const V=B.filter(b=>b.payment_status==='verified');body=`<div class="kpi"><div>${t('earned')}<b>${pkr(V.reduce((a,b)=>a+b.commission,0))}</b></div><div>${t('bookingsN')}<b>${B.filter(b=>b.status==='confirmed').length}</b></div><div>${t('aPay')}<b>${B.filter(b=>b.payment_status==='submitted').length}</b></div><div>${t('aOut')}<b>${pkr(B.filter(b=>b.payment_status==='verified'&&b.status==='confirmed'&&!b.host_paid).reduce((a,b)=>a+b.host_payout,0))}</b></div></div>`}
+ if(tab==='ids'){const {data:P}=await sb.from('profiles').select('*').eq('id_status','pending').order('updated_at');const L=P||[];
+  const paths=L.flatMap(p=>[p.id_front,p.id_back,p.selfie].filter(Boolean));let U={};if(paths.length){const {data:su}=await sb.storage.from('id-docs').createSignedUrls(paths,600);(su||[]).forEach(x=>U[x.path]=x.signedUrl)}
+  body=L.length?L.map(p=>`<div class="item idbox"><b>${esc(p.full_name||'')}</b><span class="meta">${esc(p.phone||'')}</span><div>${[p.id_front,p.id_back,p.selfie].filter(Boolean).map(x=>U[x]?`<img src="${esc(U[x])}" alt="">`:'').join('')}</div><div class="acts"><button class="sm ok" type="button" data-idv="${p.id}|verified">${t('verify')}</button><button class="sm no" type="button" data-idv="${p.id}|rejected">${t('reject')}</button></div></div>`).join(''):`<p class="empty">${t('noItems')}</p>`}
  if(tab==='set'){const s=S.set;body=`<form id="setf" class="box"><label>${t('pMethod')}<input id="sM" value="${esc(s.pay_method||'')}" maxlength="40"></label><label>${t('pNumber')}<input id="sN" value="${esc(s.pay_number||'')}" maxlength="40"></label><label>${t('pName')}<input id="sNm" value="${esc(s.pay_name||'')}" maxlength="60"></label><button class="go" type="submit">${t('saveSet')}</button><div class="msg" id="sMsg"></div></form>`}
  openSheet(`<div class="pin"><h2>${t('admin')}</h2>${tabs}${body}<div class="msg"></div></div>`);
  if(tab==='set')$('setf').addEventListener('submit',async e=>{e.preventDefault();const rows=[['pay_method',$('sM').value.trim()],['pay_number',$('sN').value.trim()],['pay_name',$('sNm').value.trim()]].map(([key,value])=>({key,value}));
@@ -346,6 +393,8 @@ $('panel').addEventListener('click',async e=>{const el=e.target.closest('button'
  if('close' in d)return closeSheet();
  if(d.tab)return openHost(d.tab);
  if(d.atab)return openAdmin(d.atab);
+ if(d.myid)return openId();
+ if(d.idv){const [id,st]=d.idv.split('|');const {error}=await sb.from('profiles').update({id_status:st}).eq('id',id);if(error){alertMsg(error.message);return}return openAdmin('ids')}
  if(d.txsend){const v=(document.querySelector(`[data-tx="${d.txsend}"]`).value||'').trim();const m=document.querySelector(`[data-txm="${d.txsend}"]`);if(!v){m.className='msg on bad';m.textContent=t('txid');return}
   const {error}=await sb.from('bookings').update({payment_ref:v,payment_status:'submitted'}).eq('id',d.txsend);m.className='msg on '+(error?'bad':'good');m.textContent=error?t('err')+' '+error.message:t('txThanks');return}
  if(d.ap){const [id,field,val]=d.ap.split('|');const upd=field==='paid'?{host_paid:true}:{payment_status:val};if(val==='refunded')upd.status='cancelled';
@@ -375,8 +424,11 @@ $('hostBtn').addEventListener('click',()=>openHost(S.user?'list':'new'));
 $('tripsBtn').addEventListener('click',openTrips);
 $('adminBtn').addEventListener('click',()=>openAdmin('pay'));
 $('botBtn').addEventListener('click',openBot);
+$('idBtn').addEventListener('click',openId);
+$('mapBtn').addEventListener('click',()=>{S.showMap=!S.showMap;$('map').hidden=!S.showMap;texts();list()});
+$('nearBtn').addEventListener('click',()=>geo(p=>{S.me=p;list()}));
 $('authBtn').addEventListener('click',async()=>{if(S.user){await sb.auth.signOut()}else openAuth()});
-const checkAdmin=async()=>{S.admin=false;if(S.user){const {data}=await sb.rpc('is_admin');S.admin=!!data}texts()};
+const checkAdmin=async()=>{S.admin=false;if(S.user){const {data}=await sb.rpc('is_admin');S.admin=!!data;await loadProfile()}texts()};
 sb.auth.onAuthStateChange((_e,session)=>{S.user=session?.user||null;texts();setTimeout(checkAdmin,0)});
 sb.auth.getSession().then(({data})=>{S.user=data.session?.user||null;texts()});
 texts();chips();load();
