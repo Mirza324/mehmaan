@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fbf8f2;--card:#fff;--ink:#171a33;--mute:#5d6078;--line:#e6e0d3;--ind:#1d2a6b;--saf:#f2a900;--red:#d1495b;--grn:#1f9d55}
+:root{color-scheme:light;--bg:#f4f8f2;--card:#fff;--ink:#10231a;--mute:#55645b;--line:#dce6dc;--ind:#01411c;--saf:#f2a900;--red:#c8102e;--grn:#1f9d55}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;font-size:16px}
@@ -26,6 +26,16 @@ header{background:var(--ind);color:#fff}
 .hero h1{font-size:clamp(30px,6vw,48px);line-height:1.1;margin:0 0 10px}
 .hero p{margin:0 0 18px;color:#d9dcf2}
 .hero svg{width:100%;height:auto;border-radius:22px}
+header{background:linear-gradient(180deg,#01411ce6,#01411cf2),url('https://commons.wikimedia.org/wiki/Special:FilePath/Ali_Mujtaba_WLM2015_FAISAL_MOSQUE_m_10.jpg?width=1600') center/cover}
+.heroimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;border:4px solid #fff;box-shadow:0 10px 30px #0005}
+.moon{display:inline-block;width:28px;height:28px;vertical-align:-4px}
+.culture{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+.culture figure{margin:0;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#cfe0d2}
+.culture img{width:100%;height:100%;object-fit:cover;display:block}
+.culture figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;background:linear-gradient(#0000,#000b);color:#fff;font-weight:600;font-size:14px}
+@media(max-width:600px){.culture{grid-template-columns:repeat(2,minmax(0,1fr))}.culture figure:last-child{grid-column:span 2;aspect-ratio:2/1}}
+.art .ph{position:absolute;inset:0}
+.credits{margin-top:8px}.credits a{color:#fff}
 .search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;background:#fff;border-radius:16px;padding:6px}
 .search input{border:0;margin:0;min-height:44px}
 .search button{background:var(--saf);border:0;border-radius:12px;padding:0 20px;font-weight:700;color:var(--ind)}
@@ -108,7 +118,7 @@ footer{background:var(--ind);color:#c9cdee;padding:24px 0;font-size:14px}
 <header>
  <div class="wrap">
   <div class="top">
-   <button class="logo" type="button" id="home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#f2a900"/><path d="M8 22 20 11l12 11v10H24v-7h-8v7H8z" fill="#1d2a6b"/></svg>Mehmaan</button>
+   <button class="logo" type="button" id="home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#f2a900"/><path d="M8 22 20 11l12 11v10H24v-7h-8v7H8z" fill="#01411c"/></svg>Mehmaan</button>
    <div class="tb">
     <button id="langBtn" type="button">Urdu</button>
     <button id="tripsBtn" type="button" hidden>My trips</button>
@@ -124,26 +134,24 @@ footer{background:var(--ind);color:#c9cdee;padding:24px 0;font-size:14px}
     <p id="sub">Homes, rooms and cottages in Murree, Swat, Hunza, Lahore and Karachi, booked by the night.</p>
     <form class="search" id="sform"><input id="q" type="search" aria-label="Search" placeholder="City or place…"><button id="sBtn" type="submit">Search</button></form>
    </div>
-   <svg viewBox="0 0 600 340" role="img" aria-label="Mountains and a cottage">
-    <rect width="600" height="340" fill="#f6b847"/><circle cx="470" cy="90" r="44" fill="#fff3cf"/>
-    <path d="M0 230 140 70l90 100 80-90 140 150 150-120v230H0z" fill="#2f3f8f"/>
-    <path d="M140 70l40 46-22-6-18 16-14-14-22 8zM310 80l36 40-20-4-16 14-16-12z" fill="#fff"/>
-    <path d="M0 270c120-40 230-30 330 0s200 10 270-20v110H0z" fill="#1d2a6b"/>
-    <g transform="translate(250 205)"><path d="M0 40 50 0l50 40v55H0z" fill="#fbf8f2"/><path d="M-8 44 50-4l58 48" stroke="#d1495b" stroke-width="12" fill="none" stroke-linejoin="round"/><rect x="40" y="58" width="20" height="37" fill="#d1495b"/><rect x="12" y="52" width="16" height="16" fill="#f2a900"/><rect x="72" y="52" width="16" height="16" fill="#f2a900"/></g>
-    <g fill="#0f1a4d"><path d="M80 300l16-50 16 50z"/><path d="M110 305l13-40 13 40z"/><path d="M470 300l16-52 16 52z"/><path d="M500 306l12-36 12 36z"/></g>
-   </svg>
+   <img class="heroimg" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ali_Mujtaba_WLM2015_FAISAL_MOSQUE_m_10.jpg?width=1024" alt="Faisal Mosque, Islamabad">
   </div>
  </div>
 </header>
 
 <main class="wrap">
+ <div class="culture">
+  <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Blue_Hour_at_Pakistan_Monument.jpg?width=800" alt="Pakistan Monument, Islamabad" loading="lazy"><figcaption>Pakistan Monument · Islamabad</figcaption></figure>
+  <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hunza_View_from_Altit_Fort.jpg?width=800" alt="Hunza valley from Altit Fort" loading="lazy"><figcaption>Hunza · Gilgit-Baltistan</figcaption></figure>
+  <figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pakistani_truck_art_%281015798781%29.jpg?width=800" alt="Pakistani truck art" loading="lazy"><figcaption>Truck art · Pakistan</figcaption></figure>
+ </div>
  <div class="chips" id="chips"></div>
  <div class="tools"><select id="sort" aria-label="Sort"></select><button type="button" id="favBtn" aria-pressed="false">♥</button><button type="button" id="mapBtn" aria-pressed="false">Map</button><button type="button" id="nearBtn">Near me</button></div>
  <div id="map" hidden></div>
  <div class="grid" id="grid"><p class="load">Loading…</p></div>
 </main>
 
-<footer><div class="wrap" id="foot">Mehmaan · Pakistan</div></footer>
+<footer><div class="wrap"><div id="foot">Mehmaan · Pakistan</div><details class="credits"><summary>Photo credits</summary>Photos from Wikimedia Commons: Faisal Mosque by Ali Mujtaba (CC BY-SA 4.0) · Pakistan Monument by Muhammad Ashar (CC BY-SA 4.0) · Hunza from Altit Fort by Zia ul haq (CC BY-SA 4.0) · Truck art by Murtaza Imran Ali (CC BY 2.0) · Murree by Shahzaib Damn Cruze (CC BY-SA 4.0) · Kalam, Swat by Shahzaib Damn Cruze (CC BY-SA 4.0) and Power22 (CC BY-SA 3.0) · Gulberg, Lahore by Sunni Person (CC BY-SA 3.0) · Karachi skyline by Ktownboy103 (CC0) · Islamabad from Margalla Hills by Zain.3nov (CC BY-SA 4.0) · Lower Kachura Lake by Mohammad Yaseen Yousafzai (CC BY-SA 4.0). <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">commons.wikimedia.org</a></details></div></footer>
 
 <button id="botBtn" type="button">💬 Helper</button>
 
@@ -208,7 +216,7 @@ return `<svg viewBox="0 0 400 ${h}" preserveAspectRatio="xMidYMid slice" aria-hi
 (m?`<g fill="${a}"><rect x="40" y="${h*.3}" width="90" height="${h*.7}"/><rect x="150" y="${h*.18}" width="110" height="${h*.82}"/><rect x="280" y="${h*.38}" width="80" height="${h*.62}"/></g><g fill="${c}">${[0,1,2,3].map(r=>[0,1,2].map(k=>`<rect x="${165+k*30}" y="${h*.26+r*28}" width="16" height="16"/>`).join('')).join('')}</g>`
 :`<path d="M0 ${h*.75} 110 ${h*.25}l70 ${h*.3} 70 -${h*.36} 150 ${h*.6}V${h}H0z" fill="${a}"/><path d="M110 ${h*.25}l26 ${h*.1}-30-6-20 10z" fill="#fff"/><g transform="translate(150 ${h*.52})"><path d="M0 30 45 0l45 30v50H0z" fill="#fbf8f2"/><path d="M-6 34 45-5l51 39" stroke="${c}" stroke-width="10" fill="none"/><rect x="36" y="48" width="18" height="32" fill="${c}"/></g>`)+
 `<rect y="${h*.9}" width="400" height="${h*.1}" fill="${a}" opacity=".85"/></svg>`}
-const cover=l=>l.photos&&l.photos.length?`<img src="${esc(l.photos[0])}" alt="" loading="lazy">`:art(l);
+const cover=l=>art(l)+(l.photos&&l.photos.length?`<img class="ph" src="${esc(l.photos[0])}" alt="" loading="lazy" onerror="this.remove()">`:'');
 const heart=on=>`<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.2 1.8-2 3.3-3.2 5.4-3.2 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z" fill="${on?'#d1495b':'none'}" stroke="#d1495b" stroke-width="2"/></svg>`;
 const rateTxt=l=>l.review_count?`★ ${l.rating} (${l.review_count})`:`★ ${t('newL')}`;
 
@@ -236,7 +244,7 @@ function list(){const q=S.q.trim().toLowerCase();
 
 async function openListing(id){const l=S.list.find(x=>x.id===id);if(!l)return;
  const a=today(),d=new Date();d.setDate(d.getDate()+2);const b=iso(d);
- const gal=l.photos&&l.photos.length?`<div class="gal">${l.photos.map(p=>`<img src="${esc(p)}" alt="">`).join('')}</div>`:`<div class="gal">${art(l,225)}</div>`;
+ const gal=l.photos&&l.photos.length?`<div class="gal">${l.photos.map(p=>`<img src="${esc(p)}" alt="" onerror="this.remove()">`).join('')}</div>`:`<div class="gal">${art(l,225)}</div>`;
  openSheet(`${gal}<div class="pin"><h2>${esc(l.title)}</h2><div class="meta">${t('cities')[l.city]}${l.area?' · '+esc(l.area):''} · ${t('types')[l.type]} · ${t('hostBy')} ${esc(l.host_name||'')} · <span class="rate">${rateTxt(l)}</span>${l.is_sample?' · '+t('sample'):''}</div>
  ${l.description?`<p>${esc(l.description)}</p>`:''}<div class="am">${(l.amenities||[]).map(x=>`<span>${amName(x)}</span>`).join('')}</div>
  <form class="box" id="bform"><div class="price">${pkr(l.price)} <span>${t('night')}</span></div>
