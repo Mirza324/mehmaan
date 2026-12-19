@@ -1,0 +1,18 @@
+{
+  "id": "/mehmaan/",
+  "name": "Mehmaan — Homes and rooms in Pakistan",
+  "short_name": "Mehmaan",
+  "description": "Book homes, rooms and cottages by the night in Murree, Swat, Hunza, Lahore, Karachi and across Pakistan.",
+  "start_url": "/mehmaan/?source=app",
+  "scope": "/mehmaan/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#01411c",
+  "theme_color": "#01411c",
+  "lang": "en",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
