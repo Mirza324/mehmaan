@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mehmaan — Pakistan mein ghar aur kamre book karein</title>
+<meta name="description" content="Murree, Swat, Hunza, Lahore, Karachi aur poore Pakistan mein ghar, kamre aur cottage raat ke hisaab se book karein.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbf8f2;--card:#fff;--ink:#171a33;--mute:#5d6078;--line:#e6e0d3;--ind:#1d2a6b;--saf:#f2a900;--red:#d1495b;--grn:#1f9d55}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:var(--ind);color:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;background:none;border:0;color:#fff;padding:0}
+.logo svg{width:36px;height:36px}
+.tb{display:flex;gap:8px;flex-wrap:wrap}
+.tb button{background:transparent;color:#fff;border:1.5px solid #ffffff55;border-radius:999px;padding:6px 14px;min-height:44px}
+.tb .hl{background:var(--saf);color:var(--ind);border-color:var(--saf);font-weight:700}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding:16px 0 30px}
+.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.1;margin:0 0 10px}
+.hero p{margin:0 0 18px;color:#d9dcf2}
+.hero svg{width:100%;height:auto;border-radius:22px}
+.search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;background:#fff;border-radius:16px;padding:6px}
+.search input{border:0;margin:0;min-height:44px}
+.search button{background:var(--saf);border:0;border-radius:12px;padding:0 20px;font-weight:700;color:var(--ind)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero svg{order:-1;max-height:200px}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px;scrollbar-width:none}
+.chips button,.tools button,.tabs button{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 16px;min-height:44px}
+.chips button[aria-pressed=true],.tabs button[aria-pressed=true]{background:var(--ind);color:#fff;border-color:var(--ind)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.tools select{width:auto;margin:0}
+.tools button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;padding-bottom:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.art{position:relative;aspect-ratio:5/3;background:#eee}
+.art svg,.art img{display:block;width:100%;height:100%;object-fit:cover}
+.fav{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#ffffffe6;display:grid;place-items:center}
+.fav svg{width:22px;height:22px}
+.card .body{padding:12px 14px 16px}
+.card h3{margin:0;font-size:18px;line-height:1.35}
+.meta{color:var(--mute);font-size:14px}
+.price{margin-top:4px;font-weight:700}
+.price span{font-weight:400;color:var(--mute);font-size:14px}
+.rate{color:#b07800;font-weight:700}
+.empty,.load{padding:40px 0;color:var(--mute)}
+.sheet{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.on{display:flex}
+.panel{background:var(--bg);width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding-bottom:24px}
+@media(min-width:760px){.sheet{align-items:center}.panel{border-radius:24px}}
+.pin{padding:16px 20px}
+.pin h2{margin:0 0 4px;font-size:24px;line-height:1.3}
+.x{position:sticky;top:0;float:right;margin:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#171a33;font-size:22px;z-index:2;box-shadow:0 1px 4px #0003}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.gal>*{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:16/9;object-fit:cover;width:100%}
+.gal svg{height:auto}
+.am{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.am span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 12px;font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:block;font-size:14px;color:var(--mute);margin-top:8px}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:#fff;color:var(--ink);min-height:44px;margin-top:4px}
+.sum{display:flex;justify-content:space-between;margin-top:12px;font-weight:700;font-size:18px}
+.go{width:100%;margin-top:12px;background:var(--ind);color:#fff;border:0;border-radius:14px;min-height:50px;font-weight:700;font-size:18px}
+.go:disabled{opacity:.6}
+.sm{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:6px 12px;min-height:40px}
+.sm.ok{background:var(--grn);color:#fff;border-color:var(--grn)}
+.sm.no{color:var(--red);border-color:var(--red)}
+.msg{border-radius:12px;padding:12px;margin-top:12px;display:none}
+.msg.on{display:block}.msg.good{background:#e9f6ec;color:#14532d}.msg.bad{background:#fdecee;color:#8a1c2b}
+.wa{display:inline-block;margin-top:10px;background:var(--grn);color:#fff;border-radius:12px;padding:10px 16px;text-decoration:none;font-weight:700}
+.rev{border-top:1px solid var(--line);padding-top:10px;margin-top:10px;font-size:15px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
+.item b{display:block}
+.st{display:inline-block;border-radius:999px;padding:0 10px;font-size:13px;font-weight:700}
+.st.pending{background:#fff3cf;color:#7a5200}.st.confirmed{background:#e9f6ec;color:#14532d}.st.declined,.st.cancelled{background:#fdecee;color:#8a1c2b}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tabs{display:flex;gap:8px;margin:10px 0}
+.checks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
+.checks label{display:flex;align-items:center;gap:6px;margin:0;color:var(--ink)}
+.checks input{width:22px;height:22px;min-height:0;margin:0}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.thumbs img{width:72px;height:56px;object-fit:cover;border-radius:8px}
+.stars{display:flex;gap:4px}.stars button{border:0;background:none;font-size:28px;color:#ccc;padding:0 2px;min-height:44px}.stars button.on{color:var(--saf)}
+footer{background:var(--ind);color:#c9cdee;padding:24px 0;font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <button class="logo" type="button" id="home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#f2a900"/><path d="M8 22 20 11l12 11v10H24v-7h-8v7H8z" fill="#1d2a6b"/></svg>Mehmaan</button>
+   <div class="tb">
+    <button id="langBtn" type="button">English</button>
+    <button id="tripsBtn" type="button" hidden>Meri bookings</button>
+    <button id="hostBtn" class="hl" type="button">Ghar list karein</button>
+    <button id="authBtn" type="button">Login</button>
+   </div>
+  </div>
+  <div class="hero">
+   <div>
+    <h1 id="h1">Pakistan mein rehne ki behtareen jagah dhoondein</h1>
+    <p id="sub">Murree, Swat, Hunza, Lahore aur Karachi mein ghar, kamre aur cottage, raat ke hisaab se book karein.</p>
+    <form class="search" id="sform"><input id="q" type="search" aria-label="Search" placeholder="Shehar ya jagah ka naam…"><button id="sBtn" type="submit">Talaash</button></form>
+   </div>
+   <svg viewBox="0 0 600 340" role="img" aria-label="Pahar aur cottage">
+    <rect width="600" height="340" fill="#f6b847"/><circle cx="470" cy="90" r="44" fill="#fff3cf"/>
+    <path d="M0 230 140 70l90 100 80-90 140 150 150-120v230H0z" fill="#2f3f8f"/>
+    <path d="M140 70l40 46-22-6-18 16-14-14-22 8zM310 80l36 40-20-4-16 14-16-12z" fill="#fff"/>
+    <path d="M0 270c120-40 230-30 330 0s200 10 270-20v110H0z" fill="#1d2a6b"/>
+    <g transform="translate(250 205)"><path d="M0 40 50 0l50 40v55H0z" fill="#fbf8f2"/><path d="M-8 44 50-4l58 48" stroke="#d1495b" stroke-width="12" fill="none" stroke-linejoin="round"/><rect x="40" y="58" width="20" height="37" fill="#d1495b"/><rect x="12" y="52" width="16" height="16" fill="#f2a900"/><rect x="72" y="52" width="16" height="16" fill="#f2a900"/></g>
+    <g fill="#0f1a4d"><path d="M80 300l16-50 16 50z"/><path d="M110 305l13-40 13 40z"/><path d="M470 300l16-52 16 52z"/><path d="M500 306l12-36 12 36z"/></g>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <div class="chips" id="chips"></div>
+ <div class="tools"><select id="sort" aria-label="Sort"></select><button type="button" id="favBtn" aria-pressed="false">♥</button></div>
+ <div class="grid" id="grid"><p class="load">Loading…</p></div>
+</main>
+
+<footer><div class="wrap" id="foot">Mehmaan · Pakistan</div></footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="panel" id="panel"></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const SB_URL='https://lnbycgbpxuyrnpqyrnyo.supabase.co';
+const SB_KEY='sb_publishable_Lxv7AqaN9gXk2T6GwBX1Tw_aDUa2-HK';
+const sb=supabase.createClient(SB_URL,SB_KEY);
+
+const CITIES=['murree','swat','hunza','naran','gilgit','skardu','islamabad','lahore','karachi','other'];
+const TYPES=['cottage','home','room','flat'];
+const AMEN=['WiFi','AC','Heater','Kitchen','Parking','Breakfast','Backup power','Security','Mountain view','River view','Lake view','Sea view','Garden','BBQ','Lift'];
+const T={
+ur:{lang:'English',trips:'Meri bookings',host:'Ghar list karein',login:'Login',logout:'Logout',h1:'Pakistan mein rehne ki behtareen jagah dhoondein',sub:'Murree, Swat, Hunza, Lahore aur Karachi mein ghar, kamre aur cottage, raat ke hisaab se book karein.',ph:'Shehar ya jagah ka naam…',s:'Talaash',all:'Sab',sorts:['Pehle naye','Sasta pehle','Mehnga pehle','Behtareen rating'],favs:'Pasandeeda',night:'/ raat',guests:'mehmaan',checkin:'Aamad',checkout:'Rawangi',total:'Kul',nights:'raatein',fee:'Service fee',book:'Booking ki darkhwast bhejein',hostBy:'Mezbaan',reviews:'review',newL:'Naya',none:'Is talaash mein koi ghar nahin mila.',loadErr:'Ghar load nahin ho sake. Internet check karein.',
+badDates:'Rawangi ki tareekh aamad ke baad honi chahiye.',tooMany:'Is ghar mein zyada se zyada mehmaan:',taken:'Yeh tareekhein pehle se book hain:',needLogin:'Booking ke liye pehle login karein.',sent:'Darkhwast bhej di gayi! Mezbaan confirm karega. Status "Meri bookings" mein dekhein.',wa:'Mezbaan ko WhatsApp karein',waMsg:'Assalam o alaikum, Mehmaan app se booking ki darkhwast:',yourName:'Aap ka naam',yourPhone:'Aap ka phone',
+authT:'Login ya account banayein',email:'Email',pass:'Password (kam se kam 6 harf)',name:'Naam',signin:'Login',signup:'Naya account',haveAcc:'Pehle se account hai? Login',noAcc:'Account nahin hai? Naya banayein',checkMail:'Account ban gaya. Apni email kholein aur confirm link dabayein, phir login karein.',
+myTrips:'Meri bookings',hostPanel:'Mezbaan panel',myList:'Mere ghar',requests:'Booking darkhwastein',addNew:'+ Naya ghar',noTrips:'Abhi koi booking nahin.',noReq:'Abhi koi darkhwast nahin.',noList:'Abhi koi ghar list nahin kiya.',
+st:{pending:'Intezar',confirmed:'Confirm',declined:'Inkaar',cancelled:'Cancel'},confirm:'Confirm karein',decline:'Inkaar',cancel:'Cancel karein',hide:'Chhupayein',show:'Dikhayein',del:'Delete',sure:'Pakka? Dobara dabayein',
+fTitle:'Ghar ka naam',fCity:'Shehar',fArea:'Ilaqa (jaise Bhurban)',fType:'Qism',fPrice:'Qeemat fi raat (Rupay)',fGuests:'Zyada se zyada mehmaan',fDesc:'Tafseel',fAm:'Sahuliyat',fHost:'Mezbaan ka naam',fPhone:'WhatsApp number',fPhotos:'Tasveerein (5 tak)',save:'Ghar shaya karein',saving:'Mehfooz ho raha hai…',saved:'Ghar list ho gaya!',
+review:'Review likhein',revSend:'Review bhejein',revThanks:'Shukriya! Review shamil ho gaya.',sample:'Namoona',err:'Ghalati:',
+types:{cottage:'Cottage',home:'Poora ghar',room:'Kamra',flat:'Flat'},
+cities:{murree:'Murree',swat:'Swat',hunza:'Hunza',naran:'Naran',gilgit:'Gilgit',skardu:'Skardu',islamabad:'Islamabad',lahore:'Lahore',karachi:'Karachi',other:'Doosra'},
+am:{'WiFi':'WiFi','AC':'AC','Heater':'Heater','Kitchen':'Kitchen','Parking':'Parking','Breakfast':'Nashta','Backup power':'Backup bijli','Security':'Security','Mountain view':'Pahar ka nazara','River view':'Darya ka nazara','Lake view':'Jheel ka nazara','Sea view':'Samandar ka nazara','Garden':'Baagh','BBQ':'BBQ','Lift':'Lift','Glacier view':'Glacier ka nazara','Walk to Mall':'Mall Road paidal'},
+foot:'Mehmaan · Pakistan mein ghar aur kamre · Adaigi mezbaan ko pohanch kar ya JazzCash/Easypaisa se'},
+en:{lang:'Roman Urdu',trips:'My trips',host:'List your home',login:'Log in',logout:'Log out',h1:'Find the best place to stay in Pakistan',sub:'Homes, rooms and cottages in Murree, Swat, Hunza, Lahore and Karachi, booked by the night.',ph:'City or place…',s:'Search',all:'All',sorts:['Newest','Price: low to high','Price: high to low','Top rated'],favs:'Saved',night:'/ night',guests:'guests',checkin:'Check-in',checkout:'Check-out',total:'Total',nights:'nights',fee:'Service fee',book:'Request to book',hostBy:'Hosted by',reviews:'reviews',newL:'New',none:'No homes match this search.',loadErr:'Could not load homes. Check your internet.',
+badDates:'Check-out must be after check-in.',tooMany:'Max guests for this home:',taken:'These dates are already booked:',needLogin:'Please log in to book.',sent:'Request sent! The host will confirm. Track it in "My trips".',wa:'WhatsApp the host',waMsg:'Hello, booking request from the Mehmaan app:',yourName:'Your name',yourPhone:'Your phone',
+authT:'Log in or create an account',email:'Email',pass:'Password (at least 6 characters)',name:'Name',signin:'Log in',signup:'Create account',haveAcc:'Have an account? Log in',noAcc:'No account? Create one',checkMail:'Account created. Open your email, tap the confirm link, then log in.',
+myTrips:'My trips',hostPanel:'Host panel',myList:'My homes',requests:'Booking requests',addNew:'+ New home',noTrips:'No bookings yet.',noReq:'No requests yet.',noList:'You have not listed a home yet.',
+st:{pending:'Pending',confirmed:'Confirmed',declined:'Declined',cancelled:'Cancelled'},confirm:'Confirm',decline:'Decline',cancel:'Cancel',hide:'Hide',show:'Show',del:'Delete',sure:'Sure? Tap again',
+fTitle:'Home name',fCity:'City',fArea:'Area (e.g. Bhurban)',fType:'Type',fPrice:'Price per night (PKR)',fGuests:'Max guests',fDesc:'Description',fAm:'Amenities',fHost:'Host name',fPhone:'WhatsApp number',fPhotos:'Photos (up to 5)',save:'Publish home',saving:'Saving…',saved:'Home listed!',
+review:'Write a review',revSend:'Send review',revThanks:'Thank you! Review added.',sample:'Sample',err:'Error:',
+types:{cottage:'Cottage',home:'Entire home',room:'Room',flat:'Flat'},
+cities:{murree:'Murree',swat:'Swat',hunza:'Hunza',naran:'Naran',gilgit:'Gilgit',skardu:'Skardu',islamabad:'Islamabad',lahore:'Lahore',karachi:'Karachi',other:'Other'},
+am:{},
+foot:'Mehmaan · Homes and rooms in Pakistan · Pay the host on arrival or by JazzCash/Easypaisa'}};
+
+const S={lang:'ur',city:'all',q:'',sort:0,onlyFav:false,fav:{},list:[],user:null};
+try{const d=JSON.parse(localStorage.getItem('mehmaan')||'{}');S.lang=d.lang||'ur';S.fav=d.fav||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('mehmaan',JSON.stringify({lang:S.lang,fav:S.fav}))}catch(e){}};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t=k=>T[S.lang][k];
+const amName=a=>esc((S.lang==='ur'&&T.ur.am[a])||a);
+const pkr=n=>'Rs '+Math.round(n).toLocaleString('en-PK');
+const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
+const today=()=>iso(new Date());
+const nightsOf=(a,b)=>Math.round((new Date(b+'T00:00')-new Date(a+'T00:00'))/864e5);
+const waNum=p=>{let d=String(p||'').replace(/\D/g,'');if(d.startsWith('0'))d='92'+d.slice(1);return d.length>=10?d:''};
+const PALS=[['#2f3f8f','#f6b847','#d1495b'],['#14607a','#9fd3c7','#f2a900'],['#5b3a8c','#f3c2a1','#d1495b'],['#1d2a6b','#f2a900','#e9e4d8'],['#0e5e8c','#7cc6e8','#f6b847'],['#2b4a3f','#c8dba5','#f2a900'],['#24456f','#a9d6e5','#d1495b'],['#6b2d4a','#f6b847','#e9e4d8']];
+const palOf=id=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))|0;return PALS[Math.abs(h)%PALS.length]};
+
+function art(l,h=240){const [a,b,c]=palOf(l.id),m=l.type==='flat';
+return `<svg viewBox="0 0 400 ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="${h}" fill="${b}"/><circle cx="320" cy="${h*.28}" r="26" fill="#fff8"/>`+
+(m?`<g fill="${a}"><rect x="40" y="${h*.3}" width="90" height="${h*.7}"/><rect x="150" y="${h*.18}" width="110" height="${h*.82}"/><rect x="280" y="${h*.38}" width="80" height="${h*.62}"/></g><g fill="${c}">${[0,1,2,3].map(r=>[0,1,2].map(k=>`<rect x="${165+k*30}" y="${h*.26+r*28}" width="16" height="16"/>`).join('')).join('')}</g>`
+:`<path d="M0 ${h*.75} 110 ${h*.25}l70 ${h*.3} 70 -${h*.36} 150 ${h*.6}V${h}H0z" fill="${a}"/><path d="M110 ${h*.25}l26 ${h*.1}-30-6-20 10z" fill="#fff"/><g transform="translate(150 ${h*.52})"><path d="M0 30 45 0l45 30v50H0z" fill="#fbf8f2"/><path d="M-6 34 45-5l51 39" stroke="${c}" stroke-width="10" fill="none"/><rect x="36" y="48" width="18" height="32" fill="${c}"/></g>`)+
+`<rect y="${h*.9}" width="400" height="${h*.1}" fill="${a}" opacity=".85"/></svg>`}
+const cover=l=>l.photos&&l.photos.length?`<img src="${esc(l.photos[0])}" alt="" loading="lazy">`:art(l);
+const heart=on=>`<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.2 1.8-2 3.3-3.2 5.4-3.2 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z" fill="${on?'#d1495b':'none'}" stroke="#d1495b" stroke-width="2"/></svg>`;
+const rateTxt=l=>l.review_count?`★ ${l.rating} (${l.review_count})`:`★ ${t('newL')}`;
+
+function openSheet(html){$('panel').innerHTML=`<button class="x" type="button" data-close aria-label="Close">×</button>`+html;$('sheet').classList.add('on');$('panel').scrollTop=0}
+function closeSheet(){$('sheet').classList.remove('on')}
+
+function texts(){document.documentElement.lang=S.lang;
+$('langBtn').textContent=t('lang');$('tripsBtn').textContent=S.user?t('trips'):'';$('hostBtn').textContent=t('host');$('authBtn').textContent=S.user?t('logout'):t('login');
+$('h1').textContent=t('h1');$('sub').textContent=t('sub');$('q').placeholder=t('ph');$('sBtn').textContent=t('s');$('foot').textContent=t('foot');
+$('sort').innerHTML=t('sorts').map((x,i)=>`<option value="${i}"${i==S.sort?' selected':''}>${x}</option>`).join('');
+$('favBtn').textContent='♥ '+t('favs');$('favBtn').setAttribute('aria-pressed',S.onlyFav);$('tripsBtn').hidden=!S.user}
+function chips(){$('chips').innerHTML=['all',...CITIES].map(c=>`<button type="button" data-c="${c}" aria-pressed="${S.city===c}">${c==='all'?t('all'):t('cities')[c]}</button>`).join('')}
+
+async function load(){
+ const [{data:ls,error},{data:rt}]=await Promise.all([sb.from('listings').select('*').eq('active',true).order('created_at',{ascending:false}),sb.from('listing_ratings').select('*')]);
+ if(error){$('grid').innerHTML=`<p class="empty">${t('loadErr')}</p>`;return}
+ const R=Object.fromEntries((rt||[]).map(r=>[r.listing_id,r]));
+ S.list=ls.map(l=>({...l,rating:R[l.id]?.rating??0,review_count:R[l.id]?.review_count??0}));list()}
+
+function list(){const q=S.q.trim().toLowerCase();
+ const r=S.list.filter(l=>(S.city==='all'||l.city===S.city)&&(!S.onlyFav||S.fav[l.id])&&(!q||[l.title,l.area,T.ur.cities[l.city],T.en.cities[l.city]].join(' ').toLowerCase().includes(q)));
+ if(S.sort==1)r.sort((a,b)=>a.price-b.price);if(S.sort==2)r.sort((a,b)=>b.price-a.price);if(S.sort==3)r.sort((a,b)=>b.rating-a.rating);
+ $('grid').innerHTML=r.length?r.map(l=>`<div class="card" role="button" tabindex="0" data-id="${l.id}"><div class="art">${cover(l)}<button class="fav" type="button" data-f="${l.id}" aria-label="Save">${heart(S.fav[l.id])}</button></div><div class="body"><h3>${esc(l.title)}</h3><div class="meta">${t('cities')[l.city]}${l.area?' · '+esc(l.area):''} · ${t('types')[l.type]} · ${l.max_guests} ${t('guests')}</div><div class="price">${pkr(l.price)} <span>${t('night')}</span> &nbsp; <span class="rate">${rateTxt(l)}</span></div></div></div>`).join(''):`<p class="empty">${t('none')}</p>`}
+
+async function openListing(id){const l=S.list.find(x=>x.id===id);if(!l)return;
+ const a=today(),d=new Date();d.setDate(d.getDate()+2);const b=iso(d);
+ const gal=l.photos&&l.photos.length?`<div class="gal">${l.photos.map(p=>`<img src="${esc(p)}" alt="">`).join('')}</div>`:`<div class="gal">${art(l,225)}</div>`;
+ openSheet(`${gal}<div class="pin"><h2>${esc(l.title)}</h2><div class="meta">${t('cities')[l.city]}${l.area?' · '+esc(l.area):''} · ${t('types')[l.type]} · ${t('hostBy')} ${esc(l.host_name||'')} · <span class="rate">${rateTxt(l)}</span>${l.is_sample?' · '+t('sample'):''}</div>
+ ${l.description?`<p>${esc(l.description)}</p>`:''}<div class="am">${(l.amenities||[]).map(x=>`<span>${amName(x)}</span>`).join('')}</div>
+ <form class="box" id="bform"><div class="price">${pkr(l.price)} <span>${t('night')}</span></div>
+ <div class="row"><label>${t('checkin')}<input type="date" id="bIn" value="${a}" min="${a}" required></label><label>${t('checkout')}<input type="date" id="bOut" value="${b}" min="${a}" required></label></div>
+ <div class="row"><label>${t('guests')}<input type="number" id="bG" min="1" max="${l.max_guests}" value="${Math.min(2,l.max_guests)}"></label><label>${t('yourPhone')}<input type="tel" id="bPh" inputmode="tel" placeholder="03xx xxxxxxx" autocomplete="tel"></label></div>
+ <label>${t('yourName')}<input id="bNm" autocomplete="name" value="${esc(S.user?.user_metadata?.full_name||'')}"></label>
+ <div id="calc"></div><div class="meta" id="taken"></div><button class="go" type="submit" id="bGo">${t('book')}</button><div class="msg" id="bMsg"></div></form>
+ <div id="revs"></div></div>`);
+ let busy=[];
+ const calc=()=>{const n=nightsOf($('bIn').value,$('bOut').value);if(!(n>0)){$('calc').innerHTML='';return 0}const sub=n*l.price,fee=Math.round(sub*.05);
+  $('calc').innerHTML=`<div class="meta" style="margin-top:10px">${pkr(l.price)} × ${n} ${t('nights')} = ${pkr(sub)}<br>${t('fee')} 5% = ${pkr(fee)}</div><div class="sum"><span>${t('total')}</span><span>${pkr(sub+fee)}</span></div>`;return n};
+ calc();['bIn','bOut'].forEach(i=>$(i).addEventListener('change',calc));
+ sb.rpc('booked_dates',{p_listing:l.id}).then(({data})=>{busy=data||[];if(busy.length)$('taken').textContent=t('taken')+' '+busy.map(x=>x.check_in+' → '+x.check_out).join(', ')});
+ sb.from('reviews').select('guest_name,rating,body,created_at').eq('listing_id',l.id).order('created_at',{ascending:false}).limit(20).then(({data})=>{if(data&&$('revs'))$('revs').innerHTML=data.map(r=>`<div class="rev">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)} — <b>${esc(r.guest_name||'')}</b><br>${esc(r.body||'')}</div>`).join('')});
+ $('bform').addEventListener('submit',async e=>{e.preventDefault();const m=$('bMsg');const show=(cls,html)=>{m.className='msg on '+cls;m.innerHTML=html};
+  if(!S.user){show('bad',esc(t('needLogin')));setTimeout(()=>openAuth('in'),900);return}
+  const n=calc(),ci=$('bIn').value,co=$('bOut').value,g=+$('bG').value,ph=$('bPh').value.trim(),nm=$('bNm').value.trim();
+  if(!n)return show('bad',esc(t('badDates')));if(g<1||g>l.max_guests)return show('bad',esc(t('tooMany')+' '+l.max_guests));
+  if(busy.some(x=>ci<x.check_out&&co>x.check_in))return show('bad',esc(t('taken')));
+  if(nm.length<2||ph.replace(/\D/g,'').length<7)return show('bad',esc(t('yourName')+' / '+t('yourPhone')));
+  $('bGo').disabled=true;const total=Math.round(n*l.price*1.05);
+  const {error}=await sb.from('bookings').insert({listing_id:l.id,guest_name:nm,guest_phone:ph,check_in:ci,check_out:co,guests:g,total});
+  $('bGo').disabled=false;if(error)return show('bad',esc(t('err')+' '+error.message));
+  const w=waNum(l.phone),txt=encodeURIComponent(`${t('waMsg')} ${l.title}, ${ci} → ${co}, ${g} ${t('guests')}, ${nm} ${ph}`);
+  show('good',esc(t('sent'))+(w?`<br><a class="wa" href="https://wa.me/${w}?text=${txt}" target="_blank" rel="noopener">${t('wa')}</a> <span class="meta">+${w}</span>`:''))})}
+
+function openAuth(mode='in'){const up=mode==='up';
+ openSheet(`<div class="pin"><h2>${t('authT')}</h2><form id="aform">${up?`<label>${t('name')}<input id="aNm" autocomplete="name" required></label>`:''}<label>${t('email')}<input id="aEm" type="email" autocomplete="email" required></label><label>${t('pass')}<input id="aPw" type="password" minlength="6" autocomplete="${up?'new-password':'current-password'}" required></label><button class="go" type="submit">${up?t('signup'):t('signin')}</button><div class="msg" id="aMsg"></div></form><p><button class="sm" type="button" id="aSw">${up?t('haveAcc'):t('noAcc')}</button></p></div>`);
+ $('aSw').addEventListener('click',()=>openAuth(up?'in':'up'));
+ $('aform').addEventListener('submit',async e=>{e.preventDefault();const m=$('aMsg');const em=$('aEm').value.trim(),pw=$('aPw').value;
+  const r=up?await sb.auth.signUp({email:em,password:pw,options:{data:{full_name:$('aNm').value.trim()},emailRedirectTo:location.origin+location.pathname}}):await sb.auth.signInWithPassword({email:em,password:pw});
+  if(r.error){m.className='msg on bad';m.textContent=t('err')+' '+r.error.message;return}
+  if(up&&!r.data.session){m.className='msg on good';m.textContent=t('checkMail');return}
+  closeSheet()})}
+
+async function openTrips(){if(!S.user)return openAuth();
+ const {data}=await sb.from('bookings').select('*,listings(title,city,phone)').eq('guest_id',S.user.id).order('created_at',{ascending:false});
+ const td=today();
+ openSheet(`<div class="pin"><h2>${t('myTrips')}</h2>${(data||[]).length?data.map(b=>`<div class="item"><b>${esc(b.listings?.title||'')}</b><span class="meta">${b.check_in} → ${b.check_out} · ${b.guests} ${t('guests')} · ${pkr(b.total)}</span><br><span class="st ${b.status}">${t('st')[b.status]}</span>
+ <div class="acts">${b.status==='pending'||b.status==='confirmed'&&b.check_in>td?`<button class="sm no" type="button" data-cancel="${b.id}">${t('cancel')}</button>`:''}${b.status==='confirmed'&&b.check_out<=td?`<button class="sm" type="button" data-rev="${b.listing_id}">${t('review')}</button>`:''}${waNum(b.listings?.phone)?`<a class="sm" href="https://wa.me/${waNum(b.listings.phone)}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div><div data-revbox="${b.listing_id}"></div></div>`).join(''):`<p class="empty">${t('noTrips')}</p>`}</div>`)}
+
+async function openHost(tab='list'){if(!S.user)return openAuth();
+ const [{data:ls},{data:bk}]=await Promise.all([sb.from('listings').select('*').eq('host_id',S.user.id).order('created_at',{ascending:false}),sb.from('bookings').select('*,listings!inner(title,host_id)').eq('listings.host_id',S.user.id).order('created_at',{ascending:false})]);
+ const tabs=`<div class="tabs"><button type="button" data-tab="list" aria-pressed="${tab==='list'}">${t('myList')}</button><button type="button" data-tab="req" aria-pressed="${tab==='req'}">${t('requests')} (${(bk||[]).filter(b=>b.status==='pending').length})</button><button type="button" data-tab="new" aria-pressed="${tab==='new'}">${t('addNew')}</button></div>`;
+ let body='';
+ if(tab==='list')body=(ls||[]).length?ls.map(l=>`<div class="item"><b>${esc(l.title)}</b><span class="meta">${t('cities')[l.city]} · ${pkr(l.price)} ${t('night')} · ${l.active?t('show'):t('hide')}</span><div class="acts"><button class="sm" type="button" data-toggle="${l.id}" data-on="${l.active}">${l.active?t('hide'):t('show')}</button><button class="sm no" type="button" data-del="${l.id}">${t('del')}</button></div></div>`).join(''):`<p class="empty">${t('noList')}</p>`;
+ if(tab==='req')body=(bk||[]).length?bk.map(b=>`<div class="item"><b>${esc(b.listings.title)}</b><span class="meta">${b.check_in} → ${b.check_out} · ${b.guests} ${t('guests')} · ${pkr(b.total)}</span><br>${esc(b.guest_name)} · ${esc(b.guest_phone)} <span class="st ${b.status}">${t('st')[b.status]}</span><div class="acts">${b.status==='pending'?`<button class="sm ok" type="button" data-set="confirmed" data-b="${b.id}">${t('confirm')}</button><button class="sm no" type="button" data-set="declined" data-b="${b.id}">${t('decline')}</button>`:''}${waNum(b.guest_phone)?`<a class="sm" href="https://wa.me/${waNum(b.guest_phone)}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div><div class="msg" data-bm="${b.id}"></div></div>`).join(''):`<p class="empty">${t('noReq')}</p>`;
+ if(tab==='new')body=`<form id="lform" class="box"><label>${t('fTitle')}<input id="lT" required minlength="3" maxlength="80"></label>
+ <div class="row"><label>${t('fCity')}<select id="lC">${CITIES.map(c=>`<option value="${c}">${t('cities')[c]}</option>`).join('')}</select></label><label>${t('fArea')}<input id="lA" maxlength="80"></label></div>
+ <div class="row"><label>${t('fType')}<select id="lTy">${TYPES.map(c=>`<option value="${c}">${t('types')[c]}</option>`).join('')}</select></label><label>${t('fPrice')}<input id="lP" type="number" min="500" step="100" required></label></div>
+ <div class="row"><label>${t('fGuests')}<input id="lG" type="number" min="1" max="30" value="4"></label><label>${t('fPhone')}<input id="lPh" type="tel" inputmode="tel" placeholder="03xx xxxxxxx"></label></div>
+ <label>${t('fHost')}<input id="lH" maxlength="60" value="${esc(S.user.user_metadata?.full_name||'')}"></label>
+ <label>${t('fDesc')}<textarea id="lD" rows="3" maxlength="2000"></textarea></label>
+ <label>${t('fAm')}</label><div class="checks">${AMEN.map((a,i)=>`<label><input type="checkbox" id="am${i}" value="${a}">${amName(a)}</label>`).join('')}</div>
+ <label>${t('fPhotos')}<input id="lF" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><div class="thumbs" id="thumbs"></div>
+ <button class="go" type="submit" id="lGo">${t('save')}</button><div class="msg" id="lMsg"></div></form>`;
+ openSheet(`<div class="pin"><h2>${t('hostPanel')}</h2>${tabs}${body}</div>`);
+ if(tab==='new'){$('lF').addEventListener('change',e=>{$('thumbs').innerHTML='';[...e.target.files].slice(0,5).forEach(f=>{const i=document.createElement('img');i.src=URL.createObjectURL(f);$('thumbs').append(i)})});
+  $('lform').addEventListener('submit',async e=>{e.preventDefault();const m=$('lMsg');$('lGo').disabled=true;$('lGo').textContent=t('saving');
+   try{const photos=[];for(const f of [...$('lF').files].slice(0,5)){const ext=(f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z]/g,'');const path=`${S.user.id}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+     const {error}=await sb.storage.from('listing-photos').upload(path,f,{contentType:f.type});if(error)throw error;photos.push(sb.storage.from('listing-photos').getPublicUrl(path).data.publicUrl)}
+    const row={title:$('lT').value.trim(),city:$('lC').value,area:$('lA').value.trim()||null,type:$('lTy').value,price:+$('lP').value,max_guests:+$('lG').value||1,phone:$('lPh').value.trim()||null,host_name:$('lH').value.trim()||null,description:$('lD').value.trim()||null,amenities:AMEN.filter((a,i)=>$('am'+i).checked),photos};
+    const {error}=await sb.from('listings').insert(row);if(error)throw error;
+    m.className='msg on good';m.textContent=t('saved');await load();setTimeout(()=>openHost('list'),900)}
+   catch(err){m.className='msg on bad';m.textContent=t('err')+' '+(err.message||err);$('lGo').disabled=false;$('lGo').textContent=t('save')}})}}
+
+$('panel').addEventListener('click',async e=>{const el=e.target.closest('button');if(!el)return;const d=el.dataset;
+ if('close' in d)return closeSheet();
+ if(d.tab)return openHost(d.tab);
+ if(d.toggle){await sb.from('listings').update({active:d.on!=='true'}).eq('id',d.toggle);await load();return openHost('list')}
+ if(d.del){if(!el.dataset.armed){el.dataset.armed=1;el.textContent=t('sure');return}await sb.from('listings').delete().eq('id',d.del);await load();return openHost('list')}
+ if(d.set){const {error}=await sb.from('bookings').update({status:d.set}).eq('id',d.b);if(error){const m=document.querySelector(`[data-bm="${d.b}"]`);m.className='msg on bad';m.textContent=t('err')+' '+error.message;return}return openHost('req')}
+ if(d.cancel){if(!el.dataset.armed){el.dataset.armed=1;el.textContent=t('sure');return}await sb.from('bookings').update({status:'cancelled'}).eq('id',d.cancel);return openTrips()}
+ if(d.rev){const box=document.querySelector(`[data-revbox="${d.rev}"]`);let stars=5;
+  box.innerHTML=`<div class="stars">${[1,2,3,4,5].map(i=>`<button type="button" data-star="${i}" class="on" aria-label="${i}">★</button>`).join('')}</div><textarea rows="2" maxlength="1000"></textarea><button class="sm ok" type="button" data-send="${d.rev}">${t('revSend')}</button><div class="msg"></div>`;
+  box.addEventListener('click',async ev=>{const s=ev.target.closest('[data-star]');if(s){stars=+s.dataset.star;box.querySelectorAll('[data-star]').forEach(b=>b.classList.toggle('on',+b.dataset.star<=stars));return}
+   if(ev.target.closest('[data-send]')){const m=box.querySelector('.msg');const {error}=await sb.from('reviews').insert({listing_id:d.rev,rating:stars,body:box.querySelector('textarea').value.trim(),guest_name:S.user.user_metadata?.full_name||''});
+    m.className='msg on '+(error?'bad':'good');m.textContent=error?t('err')+' '+error.message:t('revThanks');if(!error)load()}});return}});
+
+$('langBtn').addEventListener('click',()=>{S.lang=S.lang==='ur'?'en':'ur';save();texts();chips();list()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;S.city=b.dataset.c;chips();list()});
+$('sform').addEventListener('submit',e=>{e.preventDefault();S.q=$('q').value;list();$('chips').scrollIntoView({behavior:'smooth'})});
+$('q').addEventListener('input',e=>{S.q=e.target.value;list()});
+$('sort').addEventListener('change',e=>{S.sort=+e.target.value;list()});
+$('favBtn').addEventListener('click',()=>{S.onlyFav=!S.onlyFav;$('favBtn').setAttribute('aria-pressed',S.onlyFav);list()});
+$('grid').addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){e.stopPropagation();S.fav[f.dataset.f]=!S.fav[f.dataset.f];save();f.innerHTML=heart(S.fav[f.dataset.f]);if(S.onlyFav)list();return}const c=e.target.closest('[data-id]');if(c)openListing(c.dataset.id)});
+$('grid').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.id)openListing(e.target.dataset.id)});
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+$('home').addEventListener('click',()=>{closeSheet();scrollTo({top:0,behavior:'smooth'})});
+$('hostBtn').addEventListener('click',()=>openHost(S.user?'list':'new'));
+$('tripsBtn').addEventListener('click',openTrips);
+$('authBtn').addEventListener('click',async()=>{if(S.user){await sb.auth.signOut()}else openAuth()});
+sb.auth.onAuthStateChange((_e,session)=>{S.user=session?.user||null;texts()});
+sb.auth.getSession().then(({data})=>{S.user=data.session?.user||null;texts()});
+texts();chips();load();
+}
+</script>
+</body>
+</html>
