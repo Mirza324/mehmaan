@@ -1,5 +1,5 @@
 // Mehmaan service worker: keeps the app shell on the phone so it opens fast and works on a weak connection.
-const CACHE = 'mehmaan-v8';
+const CACHE = 'mehmaan-v9';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(SHELL.map(u => c.add(u)))).then(() => self.skipWaiting()));
