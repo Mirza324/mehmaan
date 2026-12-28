@@ -42,7 +42,8 @@ header{background:var(--ind);color:#fff}
 .hero h1{font-size:clamp(30px,6vw,48px);line-height:1.1;margin:0 0 10px}
 .hero p{margin:0 0 18px;color:#d9dcf2}
 .hero svg{width:100%;height:auto;border-radius:22px}
-header{background:linear-gradient(180deg,#01411ce6,#01411cf2),url('https://commons.wikimedia.org/wiki/Special:FilePath/Ali_Mujtaba_WLM2015_FAISAL_MOSQUE_m_10.jpg?width=1600') center/cover}
+/* the photo is almost hidden behind the green, so phones do not download it */
+@media(min-width:761px){header{background:linear-gradient(180deg,#01411ce6,#01411cf2),url('https://commons.wikimedia.org/wiki/Special:FilePath/Ali_Mujtaba_WLM2015_FAISAL_MOSQUE_m_10.jpg?width=1600') center/cover}}
 .heroimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;border:4px solid #fff;box-shadow:0 10px 30px #0005}
 .moon{display:inline-block;width:28px;height:28px;vertical-align:-4px}
 .culture{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}
@@ -190,7 +191,9 @@ footer{background:var(--ind);color:#c9cdee;padding:24px 0;font-size:14px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
-{
+// weak internet: without this library nothing works, so say it instead of "Loading…" for ever
+if(!window.supabase)document.getElementById('grid').innerHTML='<p class="empty">App poori load nahin ho saki. Internet check karein.<br>The app did not load fully. Check your internet.<br><button class="sm" type="button" onclick="location.reload()">Dobara koshish / Try again</button></p>';
+else{
 const SB_URL='https://lnbycgbpxuyrnpqyrnyo.supabase.co';
 const SB_KEY='sb_publishable_Lxv7AqaN9gXk2T6GwBX1Tw_aDUa2-HK';
 const LAND=location.hash;
@@ -236,7 +239,7 @@ cities:{murree:'Murree',swat:'Swat',hunza:'Hunza',naran:'Naran',gilgit:'Gilgit',
 am:{},
 foot:'Mehmaan · Homes and rooms in Pakistan · Pay only through the app'}};
 
-const S={lang:'en',profile:null,me:null,showMap:false,city:'all',q:'',sort:0,onlyFav:false,minG:0,type:'all',after:null,fav:{},list:[],user:null,admin:false,perms:[],set:{}};
+const S={lang:'en',profile:null,me:null,showMap:false,city:'all',q:'',sort:0,onlyFav:false,minG:0,type:'all',after:null,fav:{},list:[],user:null,admin:false,perms:[],hostN:0,set:{}};
 try{const d=JSON.parse(localStorage.getItem('mehmaan')||'{}');S.lang=d.lang||'en';S.fav=d.fav||{}}catch(e){}
 const save=()=>{try{localStorage.setItem('mehmaan',JSON.stringify({lang:S.lang,fav:S.fav}))}catch(e){}};
 // unfinished "new home" form, kept on this phone only (never the phone number or photos)
@@ -288,7 +291,7 @@ function closeSheet(){if(!$('sheet').classList.contains('on'))return;$('sheet').
 addEventListener('popstate',()=>{if(!history.state?.sheet)$('sheet').classList.remove('on')});
 
 function texts(){document.documentElement.lang=S.lang==='ur'?'ur-Latn':'en';
-$('langBtn').textContent=t('lang');$('tripsBtn').textContent=S.user?t('trips'):'';$('hostBtn').textContent=t('host');$('authBtn').textContent=S.user?t('logout'):t('login');
+$('langBtn').textContent=t('lang');$('tripsBtn').textContent=S.user?t('trips'):'';$('hostBtn').textContent=S.user&&S.hostN?`🔔 ${t('requests')} (${S.hostN})`:t('host');$('authBtn').textContent=S.user?t('logout'):t('login');
 $('h1').textContent=t('h1');$('sub').textContent=t('sub');$('q').placeholder=t('ph');$('sBtn').textContent=t('s');$('foot').innerHTML=esc(t('foot'))+` · <a href="privacy.html" style="color:inherit">${t('terms')}</a> · <a href="delete-account.html" style="color:inherit">${t('delA')}</a>`;
 $('sort').innerHTML=t('sorts').map((x,i)=>`<option value="${i}"${i==S.sort?' selected':''}>${x}</option>`).join('');
 $('gst').innerHTML=[0,2,4,6,8,10].map(n=>`<option value="${n}"${n===S.minG?' selected':''}>${n?n+'+ '+t('guests'):t('anyG')}</option>`).join('');
@@ -376,7 +379,7 @@ async function openTrips(){if(!S.user)return openAuth();
 
 async function openHost(tab='list',eid){if(!S.user){S.after=null;S.wantHost=true;store.set(WANT,Date.now());return openAuth()}S.wantHost=false;store.del(WANT);
  const [{data:ls},{data:bk},C]=await Promise.all([sb.from('listings').select('*').eq('host_id',S.user.id).order('created_at',{ascending:false}),sb.from('bookings').select('*,listings!inner(title,host_id)').eq('listings.host_id',S.user.id).order('created_at',{ascending:false}),contacts()]);
- if(tab==='auto')tab=(ls||[]).length?'list':'new';
+ if(tab==='auto')tab=(bk||[]).some(b=>b.status==='pending'&&b.payment_status==='verified')?'req':(ls||[]).length?'list':'new';
  const tabs=`<div class="tabs"><button type="button" data-tab="list" aria-pressed="${tab==='list'}">${t('myList')}</button><button type="button" data-tab="req" aria-pressed="${tab==='req'}">${t('requests')} (${(bk||[]).filter(b=>b.status==='pending').length})</button><button type="button" data-tab="new" aria-pressed="${tab==='new'}">${t('addNew')}</button></div>`;
  let body='';const E=eid&&(ls||[]).find(x=>x.id===eid)||null;let keep=[...(E?.photos||[])];
  if(tab==='list')body=(ls||[]).length?ls.map(l=>`<div class="item"><b>${esc(l.title)}</b><span class="meta">${cityName(l.city)} · ${pkr(l.price)} ${t('night')} · ${l.active?t('show'):t('hide')}</span>${l.blocked?` <span class="st declined">${t('blockedT')}</span>`:''}<div class="acts"><button class="sm ok" type="button" data-edit="${l.id}">${t('edit')}</button><button class="sm" type="button" data-toggle="${l.id}" data-on="${l.active}">${l.active?t('hide'):t('show')}</button><button class="sm no" type="button" data-del="${l.id}">${t('del')}</button></div><div class="msg" data-lm="${l.id}"></div></div>`).join(''):`<p class="empty">${t('noList')}</p>`;
@@ -567,7 +570,7 @@ $('panel').addEventListener('click',async e=>{const el=e.target.closest('button'
   const {error}=await sb.from('bookings').update(upd).eq('id',id);if(error){alertMsg(error.message);return}return openAdmin(field==='paid'?'out':'pay')}
  if(d.toggle){await sb.from('listings').update({active:d.on!=='true'}).eq('id',d.toggle);await load();return openHost('list')}
  if(d.del){if(!el.dataset.armed){el.dataset.armed=1;el.textContent=t('sure');return}const {error}=await sb.from('listings').delete().eq('id',d.del);if(error){const m=document.querySelector(`[data-lm="${d.del}"]`);m.className='msg on bad';m.textContent=errTxt(error.message);return}await load();return openHost('list')}
- if(d.set){const {error}=await sb.from('bookings').update({status:d.set}).eq('id',d.b);if(error){const m=document.querySelector(`[data-bm="${d.b}"]`);m.className='msg on bad';m.textContent=t('err')+' '+error.message;return}return openHost('req')}
+ if(d.set){const {error}=await sb.from('bookings').update({status:d.set}).eq('id',d.b);if(error){const m=document.querySelector(`[data-bm="${d.b}"]`);m.className='msg on bad';m.textContent=t('err')+' '+error.message;return}refreshHost();return openHost('req')}
  if(d.cancel){if(!el.dataset.armed){el.dataset.armed=1;el.textContent=t('sure');return}const {error}=await sb.from('bookings').update({status:'cancelled'}).eq('id',d.cancel);if(error){const m=document.querySelector(`[data-cm="${d.cancel}"]`);m.className='msg on bad';m.textContent=errTxt(error.message);return}return openTrips()}
  if(d.rev){const box=document.querySelector(`[data-revbox="${d.rev}"]`);let stars=5;
   box.innerHTML=`<div class="stars">${[1,2,3,4,5].map(i=>`<button type="button" data-star="${i}" class="on" aria-label="${i}">★</button>`).join('')}</div><textarea rows="2" maxlength="1000"></textarea><button class="sm ok" type="button" data-send="${d.rev}">${t('revSend')}</button><div class="msg"></div>`;
@@ -597,7 +600,9 @@ $('idBtn').addEventListener('click',openId);
 $('mapBtn').addEventListener('click',()=>{S.showMap=!S.showMap;$('map').hidden=!S.showMap;texts();list()});
 $('nearBtn').addEventListener('click',()=>geo(p=>{S.me=p;list()}));
 $('authBtn').addEventListener('click',async()=>{if(S.user){store.del(DRAFT);await sb.auth.signOut()}else{S.wantHost=false;openAuth()}});
-const checkAdmin=async()=>{S.admin=false;S.perms=[];if(S.user){const {data}=await sb.rpc('is_admin');S.admin=!!data;S.perms=(await sb.rpc('my_access')).data||[];await loadProfile()}texts();refreshTasks()};
+const checkAdmin=async()=>{S.admin=false;S.perms=[];if(S.user){const {data}=await sb.rpc('is_admin');S.admin=!!data;S.perms=(await sb.rpc('my_access')).data||[];await loadProfile()}texts();refreshTasks();refreshHost()};
+// paid bookings waiting for this host's answer, shown on the first page because no message is sent to the host
+async function refreshHost(){const u=S.user?.id;let n=0;if(u){const {count,error}=await sb.from('bookings').select('id,listings!inner(host_id)',{count:'exact',head:true}).eq('listings.host_id',u).eq('status','pending').eq('payment_status','verified');if(error||S.user?.id!==u)return;n=count||0}S.hostN=n;texts()}
 // admin to-do count: payments to check + IDs to check + host payouts owed; alerts when it goes up
 S.tasks=0;
 async function refreshTasks(){if(!S.admin){S.tasks=0;return}
@@ -607,7 +612,7 @@ async function refreshTasks(){if(!S.admin){S.tasks=0;return}
  if(n>prev&&prev!==null&&S.tasksSeen&&'Notification' in window&&Notification.permission==='granted'){try{const msg=`${t('tasks')}: ${n}`;navigator.serviceWorker?.ready?.then(r=>r.showNotification(t('newTask'),{body:msg,icon:'icons/icon-192.png',tag:'mehmaan-tasks'})).catch(()=>new Notification(t('newTask'),{body:msg}))}catch(e){}}
  S.tasksSeen=true}
 setInterval(()=>{if(document.visibilityState==='visible')refreshTasks()},60000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshTasks()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){refreshTasks();refreshHost()}});
 function downloadCsv(B){const cols=['created_at','listing','guest_name','guest_phone','check_in','check_out','guests','total','commission','host_payout','status','payment_status','payment_ref','host_paid'];
  const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
  const rows=[cols.join(',')].concat(B.map(b=>cols.map(c=>q(c==='listing'?b.listings?.title:c==='created_at'?String(b.created_at).slice(0,16).replace('T',' '):b[c])).join(',')));
